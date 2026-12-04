@@ -469,7 +469,7 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
         <div className="px-4 py-3 flex items-center justify-between bg-slate-900/80 border-b border-slate-800 relative z-10 rounded-t-2xl gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="shrink-0">
-              <SemaforoWithTooltip status={status} rules={rules} sizeClass={large ? 'w-9 h-9' : 'w-7 h-7'} />
+              <SemaforoWithTooltip status={status} rules={rules} formula={post.report?.formula || ''} sizeClass={large ? 'w-9 h-9' : 'w-7 h-7'} />
             </div>
             <div className="min-w-0">
               {post.recorrencia && <span className="text-[0.5625rem] font-black text-slate-500 uppercase tracking-widest">{post.recorrencia}</span>}

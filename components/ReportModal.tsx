@@ -5,9 +5,25 @@ import { Post } from '../types';
 import { ChartRenderer } from './ChartRenderer';
 
 // Componente Helper para Semáforo com Tooltip (Exportado para uso no App e SummaryPanel)
-export const SemaforoWithTooltip = ({ status, rules, sizeClass = "w-4 h-4" }: { status: 'green' | 'yellow' | 'red', rules: any, sizeClass?: string }) => {
+export const SemaforoWithTooltip = ({ status, rules, sizeClass = "w-4 h-4", formula }: { status: 'green' | 'yellow' | 'red', rules: any, sizeClass?: string, formula?: string }) => {
   const colorClass = status === 'green' ? 'bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.6)]' : status === 'yellow' ? 'bg-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.6)]' : 'bg-red-500 shadow-[0_0_15px_rgba(239,68,68,0.6)]';
   const text = status === 'green' ? rules?.green : status === 'yellow' ? rules?.yellow : rules?.red;
+
+  // Com "formula" definido (cards dos indicadores), o tooltip mostra a Fórmula em vez da regra de calibragem
+  if (formula !== undefined) {
+    return (
+      <div className="group/tooltip relative flex items-center justify-center cursor-help z-50">
+        <div className={`${sizeClass} rounded-full ${colorClass} transition-transform group-hover/tooltip:scale-110`}></div>
+        <div className="absolute top-full mt-2 hidden group-hover/tooltip:block z-[100] w-72 -left-2">
+          <div className="bg-black/95 backdrop-blur-xl text-white text-xs p-3 rounded-xl border border-slate-700 shadow-2xl relative">
+            <div className="absolute bottom-full left-4 border-4 border-transparent border-b-black/95"></div>
+            <span className="block text-[0.5625rem] font-black uppercase tracking-widest text-emerald-400 mb-1">Fórmula</span>
+            <p className="font-mono leading-snug text-slate-200">{formula?.trim() || 'Fórmula não definida.'}</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="group/tooltip relative flex items-center justify-center cursor-help z-50">
