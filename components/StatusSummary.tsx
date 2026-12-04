@@ -30,7 +30,19 @@ export const StatusSummary: React.FC<StatusSummaryProps> = ({ posts, activeStatu
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
           <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Total de Indicadores</span>
-          <span className="text-3xl font-black text-white mt-1">{total}</span>
+          <div className="flex items-end gap-4 mt-1">
+            <div className="flex flex-col">
+              <span className="text-[9px] font-black text-slate-500 uppercase">Atual</span>
+              <span className="text-3xl font-black text-white leading-none">{total}</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[9px] font-black text-slate-500 uppercase">Inicial</span>
+              <span className="text-3xl font-black text-slate-400 leading-none">{comInicial}</span>
+            </div>
+          </div>
+          <span className="text-[10px] font-bold text-slate-500 mt-1">
+            {comInicial < total ? `${total - comInicial} sem status inicial` : 'Todos com status inicial'}
+          </span>
         </div>
         {(['red', 'yellow', 'green'] as Status[]).map(s => {
           const c = CONFIG[s];
@@ -54,11 +66,14 @@ export const StatusSummary: React.FC<StatusSummaryProps> = ({ posts, activeStatu
                 <span className="text-3xl font-black text-white">{atual}</span>
                 <span className="text-[10px] font-bold text-slate-500">{pct}%</span>
               </div>
-              {comInicial > 0 && (
-                <span className="text-[10px] font-bold text-slate-500 flex items-center gap-1 mt-1">
-                  Início: {inicial} <ArrowRight size={10} /> Atual: {atual}
-                </span>
-              )}
+              <span className="text-[10px] font-bold text-slate-500 flex items-center gap-1 mt-1">
+                Inicial: {inicial} <ArrowRight size={10} /> Atual: {atual}
+                {comInicial > 0 && atual !== inicial && (
+                  <span className={`ml-1 ${s === 'green' ? (atual > inicial ? 'text-emerald-400' : 'text-red-400') : (atual > inicial ? 'text-red-400' : 'text-emerald-400')}`}>
+                    ({atual > inicial ? '+' : ''}{atual - inicial})
+                  </span>
+                )}
+              </span>
             </button>
           );
         })}

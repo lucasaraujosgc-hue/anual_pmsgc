@@ -6,6 +6,7 @@ import { TOPICS } from '../constants';
 import { Link } from 'react-router-dom';
 import { ReportModal } from './ReportModal';
 import { StatusSummary } from './StatusSummary';
+import { StatusFilters, matchesAtual, matchesInicial } from './StatusFilters';
 
 interface SummaryPanelProps {
   posts: Post[];
@@ -14,6 +15,7 @@ interface SummaryPanelProps {
 export const SummaryPanel: React.FC<SummaryPanelProps> = ({ posts }) => {
   const [filterTopic, setFilterTopic] = useState<string>('all');
   const [filterStatuses, setFilterStatuses] = useState<string[]>(['all']);
+  const [filterIniciais, setFilterIniciais] = useState<string[]>(['all']);
   const [filterRecorrencia, setFilterRecorrencia] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [sortBy, setSortBy] = useState<'default' | 'alpha'>('default');
@@ -33,8 +35,7 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({ posts }) => {
 
   const filteredPosts = posts.filter(post => {
     const matchesTopic = filterTopic === 'all' || post.topicId === filterTopic;
-    const postStatus = post.semaforoGeral || 'green';
-    const matchesStatus = filterStatuses.includes('all') || filterStatuses.includes(postStatus);
+    const matchesStatus = matchesAtual(post, filterStatuses) && matchesInicial(post, filterIniciais);
     const matchesRecorrencia = filterRecorrencia === 'all' || post.recorrencia === filterRecorrencia;
     const matchesSearch = (post.indicatorName || post.chartConfig.title).toLowerCase().includes(searchTerm.toLowerCase());
     
@@ -116,35 +117,7 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({ posts }) => {
                 <p className="text-sm text-slate-400">Monitoramento consolidado de todas as secretarias.</p>
             </div>
             <div className="flex flex-wrap items-center gap-3 bg-slate-950 p-2 rounded-2xl border border-slate-800">
-                <div className="flex bg-slate-900 rounded-xl p-1 border border-slate-700">
-                    {[
-                        { id: 'all', label: 'Todos', color: 'bg-slate-700' },
-                        { id: 'green', label: 'Normal', color: 'bg-emerald-600' },
-                        { id: 'yellow', label: 'Atenção', color: 'bg-amber-600' },
-                        { id: 'red', label: 'Crítico', color: 'bg-red-600' }
-                    ].map(opt => (
-                        <button
-                            key={opt.id}
-                            onClick={() => {
-                                setFilterStatuses(prev => {
-                                    if (opt.id === 'all') return ['all'];
-                                    let next = prev.filter(s => s !== 'all');
-                                    if (next.includes(opt.id)) {
-                                        next = next.filter(s => s !== opt.id);
-                                        return next.length === 0 ? ['all'] : next;
-                                    } else {
-                                        return [...next, opt.id];
-                                    }
-                                });
-                            }}
-                            className={`px-3 py-1.5 text-[10px] font-black uppercase rounded-lg transition-all ${filterStatuses.includes(opt.id) ? `${opt.color} text-white shadow-lg` : 'text-slate-500 hover:text-slate-300'}`}
-                        >
-                            {opt.label}
-                        </button>
-                    ))}
-                </div>
-                
-                <div className="h-6 w-px bg-slate-800 hidden md:block"></div>
+
                 
                 <div className="relative">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" size={14} />
@@ -157,6 +130,16 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({ posts }) => {
                     />
                 </div>
             </div>
+        </div>
+
+        <div className="pt-4 border-t border-slate-800/50">
+            <StatusFilters
+              posts={posts.filter(p => filterTopic === 'all' || p.topicId === filterTopic)}
+              atual={filterStatuses}
+              inicial={filterIniciais}
+              onAtualChange={setFilterStatuses}
+              onInicialChange={setFilterIniciais}
+            />
         </div>
 
         <div className="flex flex-wrap gap-4 pt-4 border-t border-slate-800/50">
@@ -210,7 +193,7 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({ posts }) => {
 
       {/* Resumo de totais */}
       <StatusSummary
-        posts={posts.filter(p => filterTopic === 'all' || p.topicId === filterTopic)}
+        posts={posts.filter(p => (filterTopic === 'all' || p.topicId === filterTopic) && matchesInicial(p, filterIniciais))}
         activeStatuses={filterStatuses}
         onToggleStatus={(st) => setFilterStatuses(prev => {
           let next = prev.filter(x => x !== 'all');
