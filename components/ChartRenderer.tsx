@@ -313,13 +313,13 @@ export const ChartRenderer: React.FC<ChartRendererProps> = ({ config }) => {
         }
 
         return (
-            <ComposedChart data={processedData} margin={commonMargin} barCategoryGap="60%" barGap={0}>
-              <CartesianGrid stroke="#334155" strokeDasharray="3 3" vertical={true} />
-              <XAxis dataKey="label" scale="point" padding={{ left: 60, right: 60 }} stroke="#94a3b8" fontSize={11} tickLine={false} />
+            <ComposedChart data={processedData} margin={commonMargin} barCategoryGap="30%" barGap={0}>
+              <CartesianGrid stroke="#334155" strokeDasharray="3 3" vertical={false} />
+              <XAxis dataKey="label" stroke="#94a3b8" fontSize={11} tickLine={false} minTickGap={8} />
               <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} domain={domainWithPadding} tickFormatter={formatValue} />
               <Tooltip content={<CustomTooltip />} />
               <Legend wrapperStyle={{ paddingTop: '10px' }} />
-              <Bar dataKey="barValue" name={barLabel || "Valor"} radius={[6, 6, 0, 0]} maxBarSize={90}>
+              <Bar dataKey="barValue" name={barLabel || "Valor"} fill={processedData[0]?.color || mainColor || '#10b981'} radius={[6, 6, 0, 0]} maxBarSize={90}>
                  {processedData.map((entry: any, i: number) => (
                   <Cell key={`cell-${i}`} fill={entry.color || '#10b981'} />
                 ))}
