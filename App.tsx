@@ -440,7 +440,7 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
     );
 
     const grafico = (
-      <div className={`${large ? 'h-[28rem]' : 'h-[20rem]'} bg-[#0B1120] rounded-xl p-3 border border-slate-800/80 shadow-inner overflow-hidden relative`}>
+      <div className={`${large ? 'h-[23rem]' : 'h-[20rem]'} bg-[#0B1120] rounded-xl p-3 border border-slate-800/80 shadow-inner overflow-hidden relative`}>
         <ChartRenderer config={post.chartConfig} />
       </div>
     );
@@ -453,37 +453,6 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
         </div>
         <div className="h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800/50">
           <div className={`h-full ${progressColor} transition-all duration-1000`} style={{ width: `${post.progress}%` }}></div>
-        </div>
-      </div>
-    );
-
-    // Tabela compacta de "Informações do Indicador" (usada no modo um por vez)
-    const r: any = post.report || {};
-    const infos: any[] = (r.indicadoresChave || []).filter((i: any) => i && (i.nome || i.resultado));
-    const tabela = infos.length > 0 && (
-      <div className="flex-1 min-h-0 flex flex-col border border-slate-800 rounded-xl overflow-hidden">
-        <div className="px-3 py-1.5 bg-slate-950/60 border-b border-slate-800 text-[0.5625rem] font-black uppercase tracking-widest text-slate-400">Informações do Indicador</div>
-        <div className="overflow-auto custom-scrollbar max-h-[13rem]">
-          <table className="w-full text-left text-[0.6875rem]">
-            <thead className="bg-slate-900/90 text-slate-500 uppercase font-black sticky top-0">
-              <tr>
-                <th className="px-3 py-1.5">{r.headerIndicador || 'Indicador'}</th>
-                <th className="px-3 py-1.5">{r.headerResultado || 'Resultado'}</th>
-                <th className="px-3 py-1.5">{r.headerMeta || 'Meta'}</th>
-                <th className="px-3 py-1.5 text-center">Sinal</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/40">
-              {infos.map((i: any, idx: number) => (
-                <tr key={idx}>
-                  <td className="px-3 py-1 text-slate-200 font-semibold">{i.nome}</td>
-                  <td className="px-3 py-1 text-emerald-400 font-bold whitespace-nowrap">{String(i.resultado ?? '')}</td>
-                  <td className="px-3 py-1 text-slate-400 whitespace-nowrap">{String(i.meta ?? '')}</td>
-                  <td className="px-3 py-1"><div className={`mx-auto w-2.5 h-2.5 rounded-full ${i.status === 'red' ? 'bg-red-500' : i.status === 'yellow' ? 'bg-amber-500' : 'bg-emerald-500'}`}></div></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </div>
       </div>
     );
@@ -510,24 +479,12 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
           <button onClick={() => setSelectedPost(post)} title="Abrir relatório completo" className="shrink-0 p-2 bg-slate-800 text-slate-400 hover:text-white hover:bg-emerald-600 rounded-lg transition-all"><Maximize2 size={15}/></button>
         </div>
 
-        {large ? (
-          <div className="p-4 flex-1 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-4">
-            <div className="flex flex-col gap-4">
-              {calibragem}
-              {progresso}
-              {tabela}
-              <div className="mt-auto">{rodape}</div>
-            </div>
-            {grafico}
-          </div>
-        ) : (
-          <div className="p-4 flex-1 space-y-3">
-            {calibragem}
-            {grafico}
-            {progresso}
-            {rodape}
-          </div>
-        )}
+        <div className="p-4 flex-1 space-y-3">
+          {calibragem}
+          {grafico}
+          {progresso}
+          {rodape}
+        </div>
       </div>
     );
   };
