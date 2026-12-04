@@ -181,12 +181,12 @@ function App() {
     <Router>
       <div className="min-h-screen bg-[#020617] text-slate-100 font-sans">
         <header className="bg-slate-900/90 backdrop-blur-md sticky top-0 z-40 border-b border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+          <div className="max-w-[104rem] mx-auto px-4 h-14 flex items-center justify-between">
             <Link to="/" className="flex items-center gap-4">
-              <img src="https://pmsgc-goncalinho.wvai75.easypanel.host/brasao.png" className="h-10 w-auto" alt="Logo" />
+              <img src="https://pmsgc-goncalinho.wvai75.easypanel.host/brasao.png" className="h-8 w-auto" alt="Logo" />
               <div>
-                <h1 className="text-xl font-bold text-white leading-none">Gestão de Indicadores</h1>
-                <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-widest">Sala de Situação Executiva • Anual</span>
+                <h1 className="text-lg font-bold text-white leading-none">Gestão de Indicadores</h1>
+                <span className="text-[0.625rem] text-emerald-400 font-bold uppercase tracking-widest">Sala de Situação Executiva • Anual</span>
               </div>
             </Link>
             <div className="flex items-center gap-3">
@@ -200,7 +200,7 @@ function App() {
           </div>
         </header>
 
-        <main className="max-w-7xl mx-auto px-4 py-8">
+        <main className="max-w-[104rem] mx-auto px-4 py-4">
           <Routes>
             <Route path="/" element={<DashboardView isLoading={isLoading} />} />
             <Route path="/topic/:topicId" element={<TopicDetailView posts={posts} isLoading={isLoading} />} />
@@ -408,94 +408,152 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
 
   // Card do indicador (usado na grade e no modo um por vez)
   const renderCard = (post: Post, large: boolean) => {
-            const status = post.semaforoGeral || 'green';
-            const rules = post.semaforoRules || { green: 'Normal', yellow: 'Atenção', red: 'Crítico' };
-            const progressColor = post.progress >= 100 ? 'bg-emerald-500' : post.progress > 50 ? 'bg-blue-500' : 'bg-amber-500';
+    const status = post.semaforoGeral || 'green';
+    const rules = post.semaforoRules || { green: 'Normal', yellow: 'Atenção', red: 'Crítico' };
+    const progressColor = post.progress >= 100 ? 'bg-emerald-500' : post.progress > 50 ? 'bg-blue-500' : 'bg-amber-500';
 
-            return (
-                    <div key={post.id} className="bg-slate-900/40 border border-slate-800/60 rounded-3xl hover:border-emerald-500/50 hover:z-20 transition-all flex flex-col h-full group relative">
-            
-            <div className="p-6 flex items-start justify-between bg-slate-900/80 border-b border-slate-800 relative z-10 rounded-t-3xl">
-              <div className="flex items-start gap-5 pr-10 w-full">
-                 <div className="mt-1 shrink-0">
-                    <SemaforoWithTooltip status={status} rules={rules} sizeClass="w-12 h-12" />
-                 </div>
-                 
-                 <div className="flex-1">
-                    <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{post.recorrencia}</span>
-                    {/* Exibe o Nome do Indicador (Principal) ou fallback para o Título do Gráfico */}
-                    <h3 className={`font-bold ${large ? 'text-2xl' : 'text-lg'} text-slate-100 leading-tight mt-1`}>{post.indicatorName || post.chartConfig.title}</h3>
-                 </div>
-              </div>
-              <button onClick={() => setSelectedPost(post)} className="p-2.5 bg-slate-800 text-slate-400 hover:text-white hover:bg-emerald-600 rounded-xl transition-all absolute top-6 right-6"><Maximize2 size={18}/></button>
+    const calibragem = (
+      <div className="flex gap-3 bg-slate-950/40 border border-slate-800/80 rounded-xl p-3">
+        <div className="flex flex-col items-center justify-center gap-2 pr-3 border-r border-slate-800 shrink-0 min-w-[4.5rem]">
+          <div className="flex flex-col items-center gap-1">
+            <span className="text-[0.5625rem] font-black text-slate-500 uppercase tracking-widest">Atual</span>
+            <div className={`w-5 h-5 rounded-full ${dotClass(status)}`}></div>
+          </div>
+          <div className="flex flex-col items-center gap-1">
+            <span className="text-[0.5625rem] font-black text-slate-500 uppercase tracking-widest">Início</span>
+            {post.semaforoInicial
+              ? <div className={`w-3.5 h-3.5 rounded-full ${dotClass(post.semaforoInicial)}`}></div>
+              : <span className="text-[0.625rem] text-slate-600 font-bold">—</span>}
+          </div>
+        </div>
+        <div className="flex-1 space-y-1">
+          <span className="text-[0.5625rem] font-black text-purple-400 uppercase tracking-widest block">Calibragem do Semáforo</span>
+          {(['green', 'yellow', 'red'] as const).map(c => (
+            <div key={c} className={`flex items-start gap-2 text-[0.75rem] leading-snug rounded-md px-2 py-0.5 ${status === c ? `${activeRowClass(c)} font-bold` : 'text-slate-400 border border-transparent'}`}>
+              <div className={`w-2.5 h-2.5 rounded-full shrink-0 mt-[0.2rem] ${c === 'green' ? 'bg-emerald-500' : c === 'yellow' ? 'bg-amber-500' : 'bg-red-500'} ${status === c ? '' : 'opacity-50'}`}></div>
+              <span className="flex-1">{(rules as any)[c] || '-'}</span>
+              {post.semaforoInicial === c && <span className="text-[0.5rem] font-black uppercase text-slate-500 border border-slate-700 rounded px-1 py-0.5 shrink-0">Início</span>}
             </div>
+          ))}
+        </div>
+      </div>
+    );
 
-            <div className="p-6 flex-1 space-y-6">
-              {/* Sinal atual + Calibragem do Semáforo */}
-              <div className="flex gap-4 bg-slate-950/40 border border-slate-800/80 rounded-2xl p-4">
-                <div className="flex flex-col items-center justify-center gap-3 pr-4 border-r border-slate-800 shrink-0 min-w-[84px]">
-                  <div className="flex flex-col items-center gap-1.5">
-                    <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Sinal Atual</span>
-                    <div className={`w-6 h-6 rounded-full ${dotClass(status)}`}></div>
-                  </div>
-                  <div className="flex flex-col items-center gap-1.5">
-                    <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Início</span>
-                    {post.semaforoInicial
-                      ? <div className={`w-4 h-4 rounded-full ${dotClass(post.semaforoInicial)}`}></div>
-                      : <span className="text-[10px] text-slate-600 font-bold">—</span>}
-                  </div>
-                </div>
-                <div className="flex-1 space-y-1.5">
-                  <span className="text-[9px] font-black text-purple-400 uppercase tracking-widest block mb-1">Calibragem do Semáforo</span>
-                  {(['green', 'yellow', 'red'] as const).map(c => (
-                    <div key={c} className={`flex items-start gap-2 text-[11px] leading-snug rounded-lg px-2 py-1 transition-all ${status === c ? `${activeRowClass(c)} font-bold` : 'text-slate-400'}`}>
-                      <div className={`w-2.5 h-2.5 rounded-full shrink-0 mt-[3px] ${c === 'green' ? 'bg-emerald-500' : c === 'yellow' ? 'bg-amber-500' : 'bg-red-500'} ${status === c ? '' : 'opacity-50'}`}></div>
-                      <span className="flex-1">{(rules as any)[c] || '-'}</span>
-                      {post.semaforoInicial === c && <span className="text-[8px] font-black uppercase text-slate-500 border border-slate-700 rounded px-1 py-0.5 shrink-0">Início</span>}
-                    </div>
-                  ))}
-                </div>
-              </div>
+    const grafico = (
+      <div className={`${large ? 'h-[28rem]' : 'h-[20rem]'} bg-[#0B1120] rounded-xl p-3 border border-slate-800/80 shadow-inner overflow-hidden relative`}>
+        <ChartRenderer config={post.chartConfig} />
+      </div>
+    );
 
-              {/* Gráfico Reduzido, AUMENTADO DE h-52 PARA h-64 para evitar cortes */}
-              <div className={`${large ? 'h-[26rem]' : 'h-64'} bg-[#0B1120] rounded-2xl p-4 border border-slate-800/80 shadow-inner overflow-hidden relative group-hover:shadow-[inset_0_0_20px_rgba(16,185,129,0.05)] transition-all`}>
-                <ChartRenderer config={post.chartConfig} />
-              </div>
+    const progresso = (
+      <div className="space-y-1.5">
+        <div className="flex justify-between text-[0.625rem] font-black text-slate-400 uppercase tracking-tighter">
+          <span>Execução da Meta</span>
+          <span className={`${post.progress >= 100 ? 'text-emerald-400' : 'text-slate-200'}`}>{post.progress}%</span>
+        </div>
+        <div className="h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800/50">
+          <div className={`h-full ${progressColor} transition-all duration-1000`} style={{ width: `${post.progress}%` }}></div>
+        </div>
+      </div>
+    );
 
-              {/* Barra de Progresso */}
-              <div className="space-y-2">
-                <div className="flex justify-between text-[10px] font-black text-slate-400 uppercase tracking-tighter">
-                  <span>Execução da Meta</span>
-                  <span className={`${post.progress >= 100 ? 'text-emerald-400' : 'text-slate-200'}`}>{post.progress}%</span>
-                </div>
-                <div className="h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-800/50 shadow-inner relative">
-                  <div className={`h-full ${progressColor} transition-all duration-1000 relative`} style={{ width: `${post.progress}%` }}>
-                     <div className="absolute inset-0 bg-[linear-gradient(45deg,rgba(255,255,255,0.15)_25%,transparent_25%,transparent_50%,rgba(255,255,255,0.15)_50%,rgba(255,255,255,0.15)_75%,transparent_75%,transparent)] bg-[length:1rem_1rem] opacity-50 animate-[pulse_2s_linear_infinite]"></div>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="flex items-center justify-between text-[10px] text-slate-500 font-bold border-t border-slate-800 pt-4">
-                <span className="flex items-center gap-1.5"><User size={12}/> {post.responsavel}</span>
-                <span className="flex items-center gap-1.5"><Clock size={12}/> {new Date(post.dataAtualizacao).toLocaleDateString()}</span>
-              </div>
+    // Tabela compacta de "Informações do Indicador" (usada no modo um por vez)
+    const r: any = post.report || {};
+    const infos: any[] = (r.indicadoresChave || []).filter((i: any) => i && (i.nome || i.resultado));
+    const tabela = infos.length > 0 && (
+      <div className="flex-1 min-h-0 flex flex-col border border-slate-800 rounded-xl overflow-hidden">
+        <div className="px-3 py-1.5 bg-slate-950/60 border-b border-slate-800 text-[0.5625rem] font-black uppercase tracking-widest text-slate-400">Informações do Indicador</div>
+        <div className="overflow-auto custom-scrollbar max-h-[13rem]">
+          <table className="w-full text-left text-[0.6875rem]">
+            <thead className="bg-slate-900/90 text-slate-500 uppercase font-black sticky top-0">
+              <tr>
+                <th className="px-3 py-1.5">{r.headerIndicador || 'Indicador'}</th>
+                <th className="px-3 py-1.5">{r.headerResultado || 'Resultado'}</th>
+                <th className="px-3 py-1.5">{r.headerMeta || 'Meta'}</th>
+                <th className="px-3 py-1.5 text-center">Sinal</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800/40">
+              {infos.map((i: any, idx: number) => (
+                <tr key={idx}>
+                  <td className="px-3 py-1 text-slate-200 font-semibold">{i.nome}</td>
+                  <td className="px-3 py-1 text-emerald-400 font-bold whitespace-nowrap">{String(i.resultado ?? '')}</td>
+                  <td className="px-3 py-1 text-slate-400 whitespace-nowrap">{String(i.meta ?? '')}</td>
+                  <td className="px-3 py-1"><div className={`mx-auto w-2.5 h-2.5 rounded-full ${i.status === 'red' ? 'bg-red-500' : i.status === 'yellow' ? 'bg-amber-500' : 'bg-emerald-500'}`}></div></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    );
+
+    const rodape = (
+      <div className="flex items-center justify-between text-[0.625rem] text-slate-500 font-bold border-t border-slate-800 pt-3">
+        <span className="flex items-center gap-1.5"><User size={11}/> {post.responsavel}</span>
+        <span className="flex items-center gap-1.5"><Clock size={11}/> {new Date(post.dataAtualizacao).toLocaleDateString()}</span>
+      </div>
+    );
+
+    return (
+      <div key={post.id} className="bg-slate-900/40 border border-slate-800/60 rounded-2xl hover:border-emerald-500/50 hover:z-20 transition-all flex flex-col h-full group relative">
+        <div className="px-4 py-3 flex items-center justify-between bg-slate-900/80 border-b border-slate-800 relative z-10 rounded-t-2xl gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="shrink-0">
+              <SemaforoWithTooltip status={status} rules={rules} sizeClass={large ? 'w-9 h-9' : 'w-7 h-7'} />
+            </div>
+            <div className="min-w-0">
+              {post.recorrencia && <span className="text-[0.5625rem] font-black text-slate-500 uppercase tracking-widest">{post.recorrencia}</span>}
+              <h3 className={`font-bold ${large ? 'text-lg' : 'text-sm'} text-slate-100 leading-tight`}>{post.indicatorName || post.chartConfig.title}</h3>
             </div>
           </div>
-            );
+          <button onClick={() => setSelectedPost(post)} title="Abrir relatório completo" className="shrink-0 p-2 bg-slate-800 text-slate-400 hover:text-white hover:bg-emerald-600 rounded-lg transition-all"><Maximize2 size={15}/></button>
+        </div>
+
+        {large ? (
+          <div className="p-4 flex-1 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-4">
+            <div className="flex flex-col gap-4">
+              {calibragem}
+              {progresso}
+              {tabela}
+              <div className="mt-auto">{rodape}</div>
+            </div>
+            {grafico}
+          </div>
+        ) : (
+          <div className="p-4 flex-1 space-y-3">
+            {calibragem}
+            {grafico}
+            {progresso}
+            {rodape}
+          </div>
+        )}
+      </div>
+    );
   };
 
   return (
     <div>
-      <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between border-b border-slate-800 pb-6 gap-6">
+      <div className="mb-3 flex flex-col md:flex-row md:items-end justify-between border-b border-slate-800 pb-3 gap-3">
         <div>
-          <Link to="/" className="text-xs text-slate-500 hover:text-white flex items-center gap-1 mb-2"><ArrowLeft size={12}/> Voltar ao Início</Link>
-          <h2 className="text-3xl font-bold">{topic.label}</h2>
-          <p className="text-slate-400 mt-1">{topic.description}</p>
+          <Link to="/" className="text-[0.6875rem] text-slate-500 hover:text-white flex items-center gap-1 mb-1"><ArrowLeft size={11}/> Voltar ao Início</Link>
+          <h2 className="text-2xl font-bold leading-tight">{topic.label}</h2>
+          <p className="text-slate-400 text-xs">{topic.description}</p>
         </div>
 
         {/* Barra de Ferramentas (Filtros e Busca) */}
         <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full md:w-auto md:items-center">
             
+            {/* Modo de visualização */}
+            <div className="flex bg-slate-900 rounded-xl p-1 border border-slate-800" title="Modo de visualização">
+              <button type="button" onClick={() => changeViewMode('grid')} className={`px-2.5 py-1 text-[0.6875rem] font-black uppercase rounded-lg transition-all flex items-center gap-1.5 ${viewMode === 'grid' ? 'bg-emerald-600 text-white shadow-lg' : 'text-slate-500 hover:text-slate-300'}`}>
+                <LayoutGrid size={12} /> Grade
+              </button>
+              <button type="button" onClick={() => changeViewMode('slide')} className={`px-2.5 py-1 text-[0.6875rem] font-black uppercase rounded-lg transition-all flex items-center gap-1.5 ${viewMode === 'slide' ? 'bg-emerald-600 text-white shadow-lg' : 'text-slate-500 hover:text-slate-300'}`}>
+                <GalleryHorizontal size={12} /> Um por vez
+              </button>
+            </div>
+
             {/* Busca */}
             <div className="relative group flex-1 md:flex-none">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-emerald-500 transition-colors" size={14} />
@@ -504,7 +562,7 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
                     placeholder="Buscar..." 
                     value={searchTerm}
                     onChange={e => setSearchTerm(e.target.value)}
-                    className="w-full sm:w-40 bg-slate-900 text-white text-xs py-2.5 pl-9 pr-4 rounded-xl border border-slate-800 outline-none focus:border-emerald-500 transition-all font-medium placeholder:text-slate-500"
+                    className="w-full sm:w-40 bg-slate-900 text-white text-xs py-2 pl-9 pr-4 rounded-xl border border-slate-800 outline-none focus:border-emerald-500 transition-all font-medium placeholder:text-slate-500"
                 />
             </div>
 
@@ -513,7 +571,7 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
                 <button
                     type="button"
                     onClick={() => setIsPeriodMenuOpen(prev => !prev)}
-                    className={`w-full sm:w-auto flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-bold uppercase transition-all ${
+                    className={`w-full sm:w-auto flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs font-bold uppercase transition-all ${
                         !filterRecorrencias.includes('all') && filterRecorrencias.length > 0
                             ? 'bg-slate-900 border-emerald-500 text-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.15)]'
                             : 'bg-slate-900 border-slate-800 text-white hover:bg-slate-800'
@@ -540,13 +598,13 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
                         <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800 px-1">
                             <div className="flex items-center gap-1.5">
                                 <Calendar size={13} className="text-emerald-400" />
-                                <span className="text-[11px] font-black uppercase text-slate-300 tracking-wider">Filtrar Período</span>
+                                <span className="text-[0.6875rem] font-black uppercase text-slate-300 tracking-wider">Filtrar Período</span>
                             </div>
                             {!filterRecorrencias.includes('all') && (
                                 <button
                                     type="button"
                                     onClick={selectAllRecorrencias}
-                                    className="text-[10px] font-bold text-emerald-400 hover:text-emerald-300 hover:underline uppercase transition-colors"
+                                    className="text-[0.625rem] font-bold text-emerald-400 hover:text-emerald-300 hover:underline uppercase transition-colors"
                                 >
                                     Todos
                                 </button>
@@ -563,7 +621,7 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
                                     className="w-4 h-4 rounded bg-slate-950 border-slate-700 text-emerald-500 focus:ring-emerald-500/20 focus:ring-offset-0 cursor-pointer accent-emerald-500"
                                 />
                                 <span className="flex-1 group-hover:text-white">Todos os períodos</span>
-                                <span className="text-[10px] font-mono text-slate-500 bg-slate-800/80 px-1.5 py-0.5 rounded">
+                                <span className="text-[0.625rem] font-mono text-slate-500 bg-slate-800/80 px-1.5 py-0.5 rounded">
                                     {topicPosts.length}
                                 </span>
                             </label>
@@ -591,7 +649,7 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
                                                 className="w-4 h-4 rounded bg-slate-950 border-slate-700 text-emerald-500 focus:ring-emerald-500/20 focus:ring-offset-0 cursor-pointer accent-emerald-500"
                                             />
                                             <span className="flex-1 truncate">{r}</span>
-                                            <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                                            <span className={`text-[0.625rem] font-mono px-1.5 py-0.5 rounded ${
                                                 isChecked ? 'bg-emerald-500/20 text-emerald-300' : 'text-slate-500 bg-slate-800/80'
                                             }`}>
                                                 {count}
@@ -607,7 +665,7 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
                         </div>
 
                         {!filterRecorrencias.includes('all') && (
-                            <div className="pt-2 mt-2 border-t border-slate-800 flex justify-between items-center text-[10px] text-slate-400 px-1">
+                            <div className="pt-2 mt-2 border-t border-slate-800 flex justify-between items-center text-[0.625rem] text-slate-400 px-1">
                                 <span>{filterRecorrencias.length} selecionado(s)</span>
                                 <button
                                     type="button"
@@ -627,7 +685,7 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
                 <select 
                     value={sortBy} 
                     onChange={e => setSortBy(e.target.value as any)}
-                    className="w-full sm:w-32 appearance-none bg-slate-900 text-white text-xs font-bold uppercase pl-3 pr-8 py-2.5 rounded-xl border border-slate-800 focus:border-emerald-500 outline-none cursor-pointer hover:bg-slate-800 transition-all"
+                    className="w-full sm:w-32 appearance-none bg-slate-900 text-white text-xs font-bold uppercase pl-3 pr-8 py-2 rounded-xl border border-slate-800 focus:border-emerald-500 outline-none cursor-pointer hover:bg-slate-800 transition-all"
                 >
                     <option value="default">Padrão</option>
                     <option value="alpha">A-Z</option>
@@ -639,8 +697,8 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
         </div>
       </div>
 
-      {/* Filtros de status (inicial x atual) + modo de visualização */}
-      <div className="mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      {/* Filtros de status (inicial x atual), na mesma linha */}
+      <div className="mb-3">
         <StatusFilters
           posts={topicPosts}
           atual={filterStatuses}
@@ -648,17 +706,6 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
           onAtualChange={setFilterStatuses}
           onInicialChange={setFilterIniciais}
         />
-        <div className="flex flex-col gap-1.5 shrink-0">
-          <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Visualização</span>
-          <div className="flex bg-slate-900 rounded-xl p-1 border border-slate-800">
-            <button type="button" onClick={() => changeViewMode('grid')} className={`px-3 py-1.5 text-[10px] sm:text-xs font-black uppercase rounded-lg transition-all flex items-center gap-1.5 ${viewMode === 'grid' ? 'bg-emerald-600 text-white shadow-lg' : 'text-slate-500 hover:text-slate-300'}`}>
-              <LayoutGrid size={13} /> Grade
-            </button>
-            <button type="button" onClick={() => changeViewMode('slide')} className={`px-3 py-1.5 text-[10px] sm:text-xs font-black uppercase rounded-lg transition-all flex items-center gap-1.5 ${viewMode === 'slide' ? 'bg-emerald-600 text-white shadow-lg' : 'text-slate-500 hover:text-slate-300'}`}>
-              <GalleryHorizontal size={13} /> Um por vez
-            </button>
-          </div>
-        </div>
       </div>
 
       {/* Resumo de totais (Vermelho, Amarelo, Verde) da secretaria */}
@@ -678,26 +725,26 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
                 <p className="text-sm font-bold uppercase">Nenhum indicador encontrado com os filtros atuais.</p>
             </div>
       ) : viewMode === 'grid' ? (
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
         {processedPosts.map(post => renderCard(post, false))}
       </div>
       ) : (
       /* Modo apresentação: um indicador por vez, navegando para os lados conforme o filtro */
-      <div className="space-y-5">
+      <div className="space-y-3">
         <div className="flex items-center justify-between gap-4">
           <span className="text-xs font-black uppercase tracking-widest text-slate-400">
             Indicador <span className="text-white">{currentIndex + 1}</span> de {processedPosts.length}
           </span>
           <div className="flex items-center gap-3">
-            <span className="hidden lg:block text-[10px] font-bold uppercase text-slate-600">Setas ← → do teclado ou deslize para os lados</span>
-            <button type="button" onClick={goPrev} disabled={processedPosts.length < 2} className="flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-[10px] font-black uppercase text-slate-300 hover:text-white hover:border-emerald-500 disabled:opacity-30"><ChevronLeft size={14}/> Anterior</button>
-            <button type="button" onClick={goNext} disabled={processedPosts.length < 2} className="flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-600 text-[10px] font-black uppercase text-white hover:bg-emerald-500 disabled:opacity-30">Próximo <ChevronRight size={14}/></button>
+            <span className="hidden lg:block text-[0.625rem] font-bold uppercase text-slate-600">Setas ← → do teclado ou deslize para os lados</span>
+            <button type="button" onClick={goPrev} disabled={processedPosts.length < 2} className="flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-[0.625rem] font-black uppercase text-slate-300 hover:text-white hover:border-emerald-500 disabled:opacity-30"><ChevronLeft size={14}/> Anterior</button>
+            <button type="button" onClick={goNext} disabled={processedPosts.length < 2} className="flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-600 text-[0.625rem] font-black uppercase text-white hover:bg-emerald-500 disabled:opacity-30">Próximo <ChevronRight size={14}/></button>
           </div>
         </div>
 
-        <div className="relative flex items-stretch gap-3 md:gap-5">
-          <button type="button" onClick={goPrev} disabled={processedPosts.length < 2} aria-label="Indicador anterior" className="shrink-0 self-start sticky top-[45vh] p-3 md:p-4 rounded-2xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-emerald-600 hover:border-emerald-500 transition-all disabled:opacity-30 disabled:pointer-events-none">
-            <ChevronLeft size={28} />
+        <div className="relative flex items-stretch gap-2 md:gap-3">
+          <button type="button" onClick={goPrev} disabled={processedPosts.length < 2} aria-label="Indicador anterior" className="shrink-0 self-start sticky top-[45vh] p-2 md:p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-emerald-600 hover:border-emerald-500 transition-all disabled:opacity-30 disabled:pointer-events-none">
+            <ChevronLeft size={22} />
           </button>
 
           <div
@@ -724,20 +771,20 @@ const TopicDetailView = ({ posts, isLoading }: { posts: Post[], isLoading: boole
             </AnimatePresence>
           </div>
 
-          <button type="button" onClick={goNext} disabled={processedPosts.length < 2} aria-label="Próximo indicador" className="shrink-0 self-start sticky top-[45vh] p-3 md:p-4 rounded-2xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-emerald-600 hover:border-emerald-500 transition-all disabled:opacity-30 disabled:pointer-events-none">
-            <ChevronRight size={28} />
+          <button type="button" onClick={goNext} disabled={processedPosts.length < 2} aria-label="Próximo indicador" className="shrink-0 self-start sticky top-[45vh] p-2 md:p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-emerald-600 hover:border-emerald-500 transition-all disabled:opacity-30 disabled:pointer-events-none">
+            <ChevronRight size={22} />
           </button>
         </div>
 
         {/* Navegação rápida: um ponto por indicador, na cor do status atual */}
-        <div className="flex flex-wrap justify-center gap-2 pt-2">
+        <div className="flex flex-wrap justify-center gap-1.5 pt-1">
           {processedPosts.map((p, i) => (
             <button
               key={p.id}
               type="button"
               onClick={() => goTo(i)}
               title={p.indicatorName || p.chartConfig.title}
-              className={`h-3 rounded-full transition-all ${i === currentIndex ? 'w-8 ring-2 ring-white/60' : 'w-3 opacity-60 hover:opacity-100'} ${(p.semaforoGeral || 'green') === 'green' ? 'bg-emerald-500' : p.semaforoGeral === 'yellow' ? 'bg-amber-500' : 'bg-red-500'}`}
+              className={`h-2.5 rounded-full transition-all ${i === currentIndex ? 'w-7 ring-2 ring-white/60' : 'w-2.5 opacity-60 hover:opacity-100'} ${(p.semaforoGeral || 'green') === 'green' ? 'bg-emerald-500' : p.semaforoGeral === 'yellow' ? 'bg-amber-500' : 'bg-red-500'}`}
             />
           ))}
         </div>

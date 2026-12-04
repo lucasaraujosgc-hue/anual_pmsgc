@@ -718,7 +718,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           <div className="flex items-center gap-8">
             <h2 className="text-xl font-black text-white uppercase tracking-tighter flex items-center gap-2"><ClipboardList className="text-emerald-500" /> Sala de Lançamento</h2>
             <div className="flex flex-col">
-                 <span className="text-[10px] text-slate-500 font-bold uppercase">Logado como:</span>
+                 <span className="text-[0.625rem] text-slate-500 font-bold uppercase">Logado como:</span>
                  <span className="text-xs text-emerald-400 font-black uppercase">{currentUser}</span>
             </div>
             <div className="flex bg-slate-800/50 p-1.5 rounded-2xl">
@@ -748,7 +748,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 { id: 9, label: '9. Histórico', icon: History },
                 { id: 10, label: '10. Layout', icon: LayoutTemplate },
               ].map(step => (
-                <button key={step.id} onClick={() => setFormStep(step.id)} className={`flex items-center gap-3 p-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest text-left transition-all ${formStep === step.id ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'text-slate-500 hover:text-slate-300'}`}>
+                <button key={step.id} onClick={() => setFormStep(step.id)} className={`flex items-center gap-3 p-3.5 rounded-xl text-[0.625rem] font-black uppercase tracking-widest text-left transition-all ${formStep === step.id ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'text-slate-500 hover:text-slate-300'}`}>
                   <step.icon size={16} className={formStep === step.id ? 'text-emerald-400' : 'text-slate-600'} />
                   {step.label}
                 </button>
@@ -772,11 +772,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     <h3 className="text-2xl font-black text-white border-b border-slate-800 pb-4">1. Definição Estratégica</h3>
                     <div className="grid md:grid-cols-2 gap-6">
                        <div className="space-y-2">
-                         <label className="text-[10px] font-black text-slate-500 uppercase">Nome do Indicador (Cabeçalho)</label>
+                         <label className="text-[0.625rem] font-black text-slate-500 uppercase">Nome do Indicador (Cabeçalho)</label>
                          <input value={indicatorName} onChange={e => setIndicatorName(e.target.value)} className="w-full p-4 bg-slate-900 border border-slate-800 rounded-2xl text-white font-bold" />
                        </div>
                        <div className="space-y-2">
-                         <label className="text-[10px] font-black text-slate-500 uppercase">Área</label>
+                         <label className="text-[0.625rem] font-black text-slate-500 uppercase">Área</label>
                          <select value={selectedTopic} onChange={e => setSelectedTopic(e.target.value as TopicId)} className="w-full p-4 bg-slate-900 border border-slate-800 rounded-2xl text-white font-bold">
                             {TOPICS.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
                          </select>
@@ -784,7 +784,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     </div>
                     
                     <div className="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
-                         <label className="text-[10px] font-black text-slate-500 uppercase">Status Geral do Indicador (Aparece na Lista)</label>
+                         <label className="text-[0.625rem] font-black text-slate-500 uppercase">Status Geral do Indicador (Aparece na Lista)</label>
                          <div className="flex gap-4">
                             {(['green', 'yellow', 'red'] as const).map(color => (
                                 <button
@@ -802,7 +802,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     </div>
 
                     <div className="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
-                         <label className="text-[10px] font-black text-slate-500 uppercase">Status Inicial do Indicador (cor com que iniciou — parâmetro de comparação)</label>
+                         <label className="text-[0.625rem] font-black text-slate-500 uppercase">Status Inicial do Indicador (cor com que iniciou — parâmetro de comparação)</label>
                          <div className="flex gap-4">
                             {(['green', 'yellow', 'red'] as const).map(color => (
                                 <button
@@ -818,7 +818,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             ))}
                             <button
                                 onClick={() => setSemaforoInicial(undefined)}
-                                className={`px-4 rounded-xl border-2 text-[10px] font-bold uppercase transition-all ${!semaforoInicial ? 'border-slate-500 bg-slate-800 text-white' : 'border-slate-800 bg-slate-950 text-slate-600 hover:border-slate-700'}`}
+                                className={`px-4 rounded-xl border-2 text-[0.625rem] font-bold uppercase transition-all ${!semaforoInicial ? 'border-slate-500 bg-slate-800 text-white' : 'border-slate-800 bg-slate-950 text-slate-600 hover:border-slate-700'}`}
                             >
                                 Não definido
                             </button>
@@ -826,26 +826,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-[10px] font-black text-emerald-400 uppercase tracking-widest">Objetivo</label>
+                        <label className="text-[0.625rem] font-black text-emerald-400 uppercase tracking-widest">Objetivo</label>
                         <textarea value={report.objetivo} onChange={e => setReport({...report, objetivo: e.target.value})} className="w-full p-4 bg-slate-900 border border-slate-800 rounded-2xl text-white text-sm" rows={2} />
                     </div>
                      <div className="space-y-2">
-                        <label className="text-[10px] font-black text-amber-400 uppercase tracking-widest">Por que é crítico?</label>
+                        <label className="text-[0.625rem] font-black text-amber-400 uppercase tracking-widest">Por que é crítico?</label>
                         <textarea value={report.importanciaPrefeito} onChange={e => setReport({...report, importanciaPrefeito: e.target.value})} className="w-full p-4 bg-slate-900 border border-slate-800 rounded-2xl text-white text-sm" rows={2} />
                     </div>
                     <div className="grid md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                            <label className="text-[10px] font-black text-slate-500 uppercase">Fórmula</label>
+                            <label className="text-[0.625rem] font-black text-slate-500 uppercase">Fórmula</label>
                             <input value={report.formula} onChange={e => setReport({...report, formula: e.target.value})} className="w-full p-4 bg-slate-900 border border-slate-800 rounded-2xl text-white text-sm" />
                         </div>
                         <div className="space-y-2">
-                            <label className="text-[10px] font-black text-slate-500 uppercase">Fonte do Dado</label>
+                            <label className="text-[0.625rem] font-black text-slate-500 uppercase">Fonte do Dado</label>
                             <input value={fonteOficial} onChange={e => setFonteOficial(e.target.value)} className="w-full p-4 bg-slate-900 border border-slate-800 rounded-2xl text-white text-sm" />
                         </div>
                     </div>
                     <div className="grid md:grid-cols-3 gap-6">
                         <div className="space-y-2">
-                            <label className="text-[10px] font-black text-slate-500 uppercase">Periodicidade</label>
+                            <label className="text-[0.625rem] font-black text-slate-500 uppercase">Periodicidade</label>
                             <input 
                                 value={recorrencia} 
                                 onChange={e => setRecorrencia(e.target.value)} 
@@ -860,7 +860,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                         <button
                                             key={opt}
                                             onClick={() => toggleRecorrencia(opt)}
-                                            className={`px-3 py-2 rounded-xl border text-[10px] font-bold uppercase transition-all flex items-center gap-2 ${
+                                            className={`px-3 py-2 rounded-xl border text-[0.625rem] font-bold uppercase transition-all flex items-center gap-2 ${
                                                 isSelected 
                                                 ? 'bg-emerald-600 border-emerald-500 text-white shadow-lg shadow-emerald-900/50' 
                                                 : 'bg-slate-950 border-slate-800 text-slate-500 hover:text-white hover:border-slate-700'
@@ -874,15 +874,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             </div>
                         </div>
                         <div className="space-y-2">
-                            <label className="text-[10px] font-black text-slate-500 uppercase">Secretaria</label>
+                            <label className="text-[0.625rem] font-black text-slate-500 uppercase">Secretaria</label>
                             <input value={report.secretaria} onChange={e => setReport({...report, secretaria: e.target.value})} placeholder="Ex: Saúde, Educação" className="w-full p-4 bg-slate-900 border border-slate-800 rounded-2xl text-white text-sm" />
                         </div>
                         <div className="space-y-2">
-                            <label className="text-[10px] font-black text-slate-500 uppercase">Resp. Político</label>
+                            <label className="text-[0.625rem] font-black text-slate-500 uppercase">Resp. Político</label>
                             <input value={responsavel} onChange={e => setResponsavel(e.target.value)} className="w-full p-4 bg-slate-900 border border-slate-800 rounded-2xl text-white text-sm" />
                         </div>
                         <div className="space-y-2">
-                            <label className="text-[10px] font-black text-slate-500 uppercase">Resp. Técnico</label>
+                            <label className="text-[0.625rem] font-black text-slate-500 uppercase">Resp. Técnico</label>
                             <input value={report.responsavelTecnico} onChange={e => setReport({...report, responsavelTecnico: e.target.value})} className="w-full p-4 bg-slate-900 border border-slate-800 rounded-2xl text-white text-sm" />
                         </div>
                     </div>
@@ -896,26 +896,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <div className="flex gap-4 items-start bg-emerald-950/20 p-6 rounded-2xl border border-emerald-900/50">
                                 <div className="w-8 h-8 rounded-full bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.5)] shrink-0 mt-1"></div>
                                 <div className="flex-1 space-y-2">
-                                    <label className="text-[10px] font-black text-emerald-400 uppercase tracking-widest">Verde</label>
+                                    <label className="text-[0.625rem] font-black text-emerald-400 uppercase tracking-widest">Verde</label>
                                     <input value={semaforoRules.green} onChange={e => setSemaforoRules({...semaforoRules, green: e.target.value})} className="w-full p-3 bg-slate-950 border border-emerald-900/50 rounded-xl text-white text-sm" />
                                 </div>
                             </div>
                             <div className="flex gap-4 items-start bg-amber-950/20 p-6 rounded-2xl border border-amber-900/50">
                                 <div className="w-8 h-8 rounded-full bg-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.5)] shrink-0 mt-1"></div>
                                 <div className="flex-1 space-y-2">
-                                    <label className="text-[10px] font-black text-amber-400 uppercase tracking-widest">Amarelo</label>
+                                    <label className="text-[0.625rem] font-black text-amber-400 uppercase tracking-widest">Amarelo</label>
                                     <input value={semaforoRules.yellow} onChange={e => setSemaforoRules({...semaforoRules, yellow: e.target.value})} className="w-full p-3 bg-slate-950 border border-amber-900/50 rounded-xl text-white text-sm" />
                                 </div>
                             </div>
                             <div className="flex gap-4 items-start bg-red-950/20 p-6 rounded-2xl border border-red-900/50">
                                 <div className="w-8 h-8 rounded-full bg-red-500 shadow-[0_0_15px_rgba(239,68,68,0.5)] shrink-0 mt-1"></div>
                                 <div className="flex-1 space-y-2">
-                                    <label className="text-[10px] font-black text-red-400 uppercase tracking-widest">Vermelho</label>
+                                    <label className="text-[0.625rem] font-black text-red-400 uppercase tracking-widest">Vermelho</label>
                                     <input value={semaforoRules.red} onChange={e => setSemaforoRules({...semaforoRules, red: e.target.value})} className="w-full p-3 bg-slate-950 border border-red-900/50 rounded-xl text-white text-sm" />
                                 </div>
                             </div>
                             <div className="pt-4 border-t border-slate-800 mt-4">
-                                <label className="text-[10px] font-black text-slate-500 uppercase block mb-2 flex items-center gap-2"><ShieldAlert size={14}/> Ação Automática se Vermelho (Crise)</label>
+                                <label className="text-[0.625rem] font-black text-slate-500 uppercase block mb-2 flex items-center gap-2"><ShieldAlert size={14}/> Ação Automática se Vermelho (Crise)</label>
                                 <textarea value={report.acaoCrise} onChange={e => setReport({...report, acaoCrise: e.target.value})} className="w-full p-4 bg-slate-900 border border-slate-800 rounded-2xl text-white text-sm" />
                             </div>
                         </div>
@@ -967,7 +967,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <>
                             <div className="grid md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-black text-slate-500 uppercase">Título do Gráfico (Legenda Interna)</label>
+                                    <label className="text-[0.625rem] font-black text-slate-500 uppercase">Título do Gráfico (Legenda Interna)</label>
                                     <input 
                                         value={chartTitle} 
                                         onChange={e => setChartTitle(e.target.value)} 
@@ -977,7 +977,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                 </div>
                                 
                                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                                    <label className="text-[10px] font-black text-slate-500 uppercase block mb-3">Tipo de Visualização</label>
+                                    <label className="text-[0.625rem] font-black text-slate-500 uppercase block mb-3">Tipo de Visualização</label>
                                     <div className="flex gap-3">
                                         {CHART_TYPES.map(t => (
                                             <button 
@@ -1007,7 +1007,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                     <div className="space-y-8">
                                         {lineSeries.map((series, idx) => (
                                             <div key={series.id} className="bg-slate-900/50 p-6 rounded-3xl border border-slate-800 relative group">
-                                                <div className="absolute -top-3 left-6 bg-slate-900 px-2 text-[10px] font-black uppercase text-slate-500 tracking-widest border border-slate-800 rounded">
+                                                <div className="absolute -top-3 left-6 bg-slate-900 px-2 text-[0.625rem] font-black uppercase text-slate-500 tracking-widest border border-slate-800 rounded">
                                                     Série #{idx + 1}
                                                 </div>
                                                 <button 
@@ -1020,7 +1020,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                                                 <div className="grid md:grid-cols-2 gap-4 mb-6">
                                                     <div className="space-y-1">
-                                                        <label className="text-[10px] font-black text-slate-600 uppercase">Nome da Linha</label>
+                                                        <label className="text-[0.625rem] font-black text-slate-600 uppercase">Nome da Linha</label>
                                                         <input 
                                                             value={series.label} 
                                                             onChange={e => updateSeriesField(idx, 'label', e.target.value)} 
@@ -1029,7 +1029,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                                         />
                                                     </div>
                                                     <div className="space-y-1">
-                                                        <label className="text-[10px] font-black text-slate-600 uppercase">Cor da Linha</label>
+                                                        <label className="text-[0.625rem] font-black text-slate-600 uppercase">Cor da Linha</label>
                                                         <div className="flex items-center gap-3">
                                                             <input 
                                                                 type="color" 
@@ -1043,7 +1043,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                                 </div>
 
                                                 <div className="space-y-2">
-                                                    <label className="text-[10px] font-black text-slate-600 uppercase block">Pontos (Eixo X / Eixo Y)</label>
+                                                    <label className="text-[0.625rem] font-black text-slate-600 uppercase block">Pontos (Eixo X / Eixo Y)</label>
                                                     <div className="space-y-2 pl-4 border-l-2 border-slate-800">
                                                         {series.data.map((point, pIdx) => (
                                                             <div key={pIdx} className="flex gap-2 items-center">
@@ -1073,7 +1073,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                                                 <button onClick={() => removePointFromSeries(idx, pIdx)} className="p-1.5 text-slate-700 hover:text-red-500"><X size={14}/></button>
                                                             </div>
                                                         ))}
-                                                        <button onClick={() => addPointToSeries(idx)} className="text-[10px] font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1 mt-2">
+                                                        <button onClick={() => addPointToSeries(idx)} className="text-[0.625rem] font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1 mt-2">
                                                             <Plus size={12}/> Adicionar Ponto
                                                         </button>
                                                     </div>
@@ -1100,7 +1100,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                                         <div className="grid md:grid-cols-2 gap-6">
                                             <div className="space-y-2">
-                                                <label className="text-[10px] font-black text-emerald-400 uppercase">Legenda da Barra (Principal)</label>
+                                                <label className="text-[0.625rem] font-black text-emerald-400 uppercase">Legenda da Barra (Principal)</label>
                                                 <input 
                                                     value={barLabel} 
                                                     onChange={e => setBarLabel(e.target.value)} 
@@ -1110,7 +1110,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                             </div>
                                             {showLineData && (
                                                 <div className="space-y-2 animate-in fade-in slide-in-from-left-4">
-                                                    <label className="text-[10px] font-black text-amber-400 uppercase">Legenda da Linha (Meta/Secundário)</label>
+                                                    <label className="text-[0.625rem] font-black text-amber-400 uppercase">Legenda da Linha (Meta/Secundário)</label>
                                                     <input 
                                                         value={lineLabel} 
                                                         onChange={e => setLineLabel(e.target.value)} 
@@ -1124,7 +1124,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                     )}
 
                                     <div className="space-y-4">
-                                        <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Pontos de Dados</h4>
+                                        <h4 className="text-[0.625rem] font-black text-slate-500 uppercase tracking-widest">Pontos de Dados</h4>
                                         <div className="bg-slate-900/40 p-6 rounded-3xl border border-slate-800">
                                             {builderRows.map((r, i) => (
                                             <div key={i} className="flex gap-2 mb-2 items-center">
@@ -1159,7 +1159,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                                 <button onClick={() => setBuilderRows(builderRows.filter((_, idx) => idx !== i))} className="p-2 text-slate-700 hover:text-red-500"><X size={18}/></button>
                                             </div>
                                             ))}
-                                            <button onClick={() => setBuilderRows([...builderRows, {label: '', barValue: 0, lineValue: 0, color: '#10b981'}])} className="text-[10px] font-black text-emerald-400 mt-2 uppercase flex items-center gap-1"><Plus size={14}/> Adicionar Ponto</button>
+                                            <button onClick={() => setBuilderRows([...builderRows, {label: '', barValue: 0, lineValue: 0, color: '#10b981'}])} className="text-[0.625rem] font-black text-emerald-400 mt-2 uppercase flex items-center gap-1"><Plus size={14}/> Adicionar Ponto</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1175,15 +1175,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     <h3 className="text-2xl font-black text-white border-b border-slate-800 pb-4">4. Resumo Executivo</h3>
                     <div className="space-y-6">
                         <div className="space-y-2">
-                        <label className="text-[10px] font-black text-emerald-400 uppercase tracking-widest flex items-center gap-2">Avanços</label>
+                        <label className="text-[0.625rem] font-black text-emerald-400 uppercase tracking-widest flex items-center gap-2">Avanços</label>
                         <textarea value={report.resumoAvanços} onChange={e => setReport({...report, resumoAvanços: e.target.value})} className="w-full p-4 bg-slate-900 border border-slate-800 rounded-2xl text-white h-24" />
                         </div>
                         <div className="space-y-2">
-                        <label className="text-[10px] font-black text-amber-400 uppercase tracking-widest flex items-center gap-2">Atrasos</label>
+                        <label className="text-[0.625rem] font-black text-amber-400 uppercase tracking-widest flex items-center gap-2">Atrasos</label>
                         <textarea value={report.resumoAtrasos} onChange={e => setReport({...report, resumoAtrasos: e.target.value})} className="w-full p-4 bg-slate-900 border border-slate-800 rounded-2xl text-white h-24" />
                         </div>
                         <div className="space-y-2">
-                        <label className="text-[10px] font-black text-blue-400 uppercase tracking-widest flex items-center gap-2">Decisões Necessárias</label>
+                        <label className="text-[0.625rem] font-black text-blue-400 uppercase tracking-widest flex items-center gap-2">Decisões Necessárias</label>
                         <textarea value={report.resumoDecisoes} onChange={e => setReport({...report, resumoDecisoes: e.target.value})} className="w-full p-4 bg-slate-900 border border-slate-800 rounded-2xl text-white h-24" />
                         </div>
                     </div>
@@ -1215,7 +1215,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         {!report.showExtraColumn && (
                             <button 
                                 onClick={() => setReport({...report, showExtraColumn: true})} 
-                                className="flex items-center gap-2 text-[10px] font-black uppercase text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-1.5 rounded-lg border border-emerald-500/20 transition-all"
+                                className="flex items-center gap-2 text-[0.625rem] font-black uppercase text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-1.5 rounded-lg border border-emerald-500/20 transition-all"
                             >
                                 <Plus size={12}/> Adicionar Coluna Personalizada
                             </button>
@@ -1228,7 +1228,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <tr>
                                 <th className="p-4 min-w-[150px]">
                                     <div className="flex flex-col">
-                                        <span className="text-[9px] text-slate-700 mb-1">EDITÁVEL</span>
+                                        <span className="text-[0.5625rem] text-slate-700 mb-1">EDITÁVEL</span>
                                         <input 
                                             value={report.headerIndicador} 
                                             onChange={e => setReport({...report, headerIndicador: e.target.value})} 
@@ -1239,7 +1239,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                 </th>
                                 <th className="p-4 min-w-[100px]">
                                     <div className="flex flex-col">
-                                        <span className="text-[9px] text-slate-700 mb-1">EDITÁVEL</span>
+                                        <span className="text-[0.5625rem] text-slate-700 mb-1">EDITÁVEL</span>
                                          <input 
                                             value={report.headerResultado} 
                                             onChange={e => setReport({...report, headerResultado: e.target.value})} 
@@ -1250,7 +1250,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                 </th>
                                 <th className="p-4 min-w-[100px]">
                                      <div className="flex flex-col">
-                                        <span className="text-[9px] text-slate-700 mb-1">EDITÁVEL</span>
+                                        <span className="text-[0.5625rem] text-slate-700 mb-1">EDITÁVEL</span>
                                          <input 
                                             value={report.headerMeta} 
                                             onChange={e => setReport({...report, headerMeta: e.target.value})} 
@@ -1263,7 +1263,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                     <th className="p-4 min-w-[100px] bg-slate-900/50 relative group/header">
                                         <div className="flex flex-col">
                                             <div className="flex justify-between items-center mb-1">
-                                                <span className="text-[9px] text-emerald-500/50">NOVO! EDITÁVEL</span>
+                                                <span className="text-[0.5625rem] text-emerald-500/50">NOVO! EDITÁVEL</span>
                                                 <button 
                                                     onClick={() => setReport({...report, showExtraColumn: false})}
                                                     className="opacity-0 group-hover/header:opacity-100 transition-opacity text-slate-600 hover:text-red-500"
@@ -1297,7 +1297,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                     <td className="p-2 bg-slate-900/30"><input value={ind.extra || ''} onChange={e => { const n = [...report.indicadoresChave]; n[i].extra = e.target.value; setReport({...report, indicadoresChave: n}); }} className="w-full bg-transparent p-2 text-amber-200 outline-none font-medium" placeholder="-" /></td>
                                 )}
                                 <td className="p-2">
-                                    <select value={ind.status} onChange={e => { const n = [...report.indicadoresChave]; n[i].status = e.target.value as 'green' | 'yellow' | 'red'; setReport({...report, indicadoresChave: n}); }} className="bg-slate-950 text-white rounded p-1 outline-none text-[10px]">
+                                    <select value={ind.status} onChange={e => { const n = [...report.indicadoresChave]; n[i].status = e.target.value as 'green' | 'yellow' | 'red'; setReport({...report, indicadoresChave: n}); }} className="bg-slate-950 text-white rounded p-1 outline-none text-[0.625rem]">
                                     <option value="green">🟢</option>
                                     <option value="yellow">🟡</option>
                                     <option value="red">🔴</option>
@@ -1305,7 +1305,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                 </td>
                                 <td className="p-2">
                                     <div className="relative">
-                                        <select value={ind.tendencia} onChange={e => { const n = [...report.indicadoresChave]; n[i].tendencia = e.target.value as 'up' | 'stable' | 'down'; setReport({...report, indicadoresChave: n}); }} className="bg-slate-950 text-white rounded p-1 outline-none text-[10px] appearance-none pl-6 pr-2">
+                                        <select value={ind.tendencia} onChange={e => { const n = [...report.indicadoresChave]; n[i].tendencia = e.target.value as 'up' | 'stable' | 'down'; setReport({...report, indicadoresChave: n}); }} className="bg-slate-950 text-white rounded p-1 outline-none text-[0.625rem] appearance-none pl-6 pr-2">
                                         <option value="up">Crescimento</option>
                                         <option value="stable">Estável</option>
                                         <option value="down">Queda</option>
@@ -1349,7 +1349,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                <td className="p-2"><input value={m.meta} onChange={e => { const n = [...report.metasPrioritarias]; n[i].meta = e.target.value; setReport({...report, metasPrioritarias: n}); }} className="w-full bg-transparent p-2 text-white outline-none" placeholder="Meta" /></td>
                                <td className="p-2"><input value={m.prazo} onChange={e => { const n = [...report.metasPrioritarias]; n[i].prazo = e.target.value; setReport({...report, metasPrioritarias: n}); }} className="w-full bg-transparent p-2 text-slate-400 outline-none" placeholder="Prazo" /></td>
                                <td className="p-2">
-                                 <select value={m.status} onChange={e => { const n = [...report.metasPrioritarias]; n[i].status = e.target.value as 'green' | 'yellow' | 'red'; setReport({...report, metasPrioritarias: n}); }} className="bg-slate-950 text-white rounded p-1 outline-none text-[10px]">
+                                 <select value={m.status} onChange={e => { const n = [...report.metasPrioritarias]; n[i].status = e.target.value as 'green' | 'yellow' | 'red'; setReport({...report, metasPrioritarias: n}); }} className="bg-slate-950 text-white rounded p-1 outline-none text-[0.625rem]">
                                    <option value="green">🟢</option>
                                    <option value="yellow">🟡</option>
                                    <option value="red">🔴</option>
@@ -1439,16 +1439,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                          <div className="space-y-4">
                             <div className="flex flex-wrap gap-3">
                                {['Fiscal', 'Jurídico', 'Operacional', 'Político', 'Reputacional'].map(t => (
-                                 <button key={t} onClick={() => { const n = report.riscos.tipos.includes(t) ? report.riscos.tipos.filter(x => x !== t) : [...report.riscos.tipos, t]; setReport({...report, riscos: {...report.riscos, tipos: n}}); }} className={`px-5 py-3 rounded-2xl text-[10px] font-black uppercase border transition-all ${report.riscos.tipos.includes(t) ? 'bg-red-600 border-red-500 text-white' : 'bg-slate-950 border-slate-800 text-slate-600'}`}>{t}</button>
+                                 <button key={t} onClick={() => { const n = report.riscos.tipos.includes(t) ? report.riscos.tipos.filter(x => x !== t) : [...report.riscos.tipos, t]; setReport({...report, riscos: {...report.riscos, tipos: n}}); }} className={`px-5 py-3 rounded-2xl text-[0.625rem] font-black uppercase border transition-all ${report.riscos.tipos.includes(t) ? 'bg-red-600 border-red-500 text-white' : 'bg-slate-950 border-slate-800 text-slate-600'}`}>{t}</button>
                                ))}
                                {report.riscos.tipos.filter(t => !['Fiscal', 'Jurídico', 'Operacional', 'Político', 'Reputacional'].includes(t)).map(t => (
-                                   <button key={t} onClick={() => { const n = report.riscos.tipos.filter(x => x !== t); setReport({...report, riscos: {...report.riscos, tipos: n}}); }} className="px-5 py-3 rounded-2xl text-[10px] font-black uppercase border bg-red-600 border-red-500 text-white flex items-center gap-2">
+                                   <button key={t} onClick={() => { const n = report.riscos.tipos.filter(x => x !== t); setReport({...report, riscos: {...report.riscos, tipos: n}}); }} className="px-5 py-3 rounded-2xl text-[0.625rem] font-black uppercase border bg-red-600 border-red-500 text-white flex items-center gap-2">
                                        {t} <X size={12}/>
                                    </button>
                                ))}
 
                                {!isAddingCustomRisk ? (
-                                   <button onClick={() => setIsAddingCustomRisk(true)} className="px-5 py-3 rounded-2xl text-[10px] font-black uppercase border border-slate-700 bg-slate-900 text-slate-400 hover:bg-slate-800 transition-all flex items-center gap-2">
+                                   <button onClick={() => setIsAddingCustomRisk(true)} className="px-5 py-3 rounded-2xl text-[0.625rem] font-black uppercase border border-slate-700 bg-slate-900 text-slate-400 hover:bg-slate-800 transition-all flex items-center gap-2">
                                        Outros +
                                    </button>
                                ) : (
@@ -1476,12 +1476,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       <h3 className="text-2xl font-black text-white border-b border-slate-800 pb-4">9. Atualizar Evolução</h3>
                       <div className="bg-slate-900 p-8 rounded-[2.5rem] border border-slate-800 shadow-2xl space-y-6 text-left">
                          <div className="grid grid-cols-2 gap-4">
-                             <div><label className="text-[10px] font-black text-slate-500 uppercase block mb-2">Data</label><input type="date" value={newMoveDate} onChange={e => setNewMoveDate(e.target.value)} className="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold" /></div>
-                             <div><label className="text-[10px] font-black text-slate-500 uppercase block mb-2">%</label><input type="number" min="0" max="100" value={newMovePct} onChange={e => setNewMovePct(Number(e.target.value))} className="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-emerald-400 font-black text-xl text-center" /></div>
+                             <div><label className="text-[0.625rem] font-black text-slate-500 uppercase block mb-2">Data</label><input type="date" value={newMoveDate} onChange={e => setNewMoveDate(e.target.value)} className="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold" /></div>
+                             <div><label className="text-[0.625rem] font-black text-slate-500 uppercase block mb-2">%</label><input type="number" min="0" max="100" value={newMovePct} onChange={e => setNewMovePct(Number(e.target.value))} className="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-emerald-400 font-black text-xl text-center" /></div>
                          </div>
                          <div className="space-y-4">
-                            <div><label className="text-[10px] font-black text-slate-500 uppercase block mb-1">Feito</label><input value={newMoveDone} onChange={e => setNewMoveDone(e.target.value)} className="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm" /></div>
-                            <div><label className="text-[10px] font-black text-slate-500 uppercase block mb-1">Pendências</label><input value={newMoveMissing} onChange={e => setNewMoveMissing(e.target.value)} className="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm" /></div>
+                            <div><label className="text-[0.625rem] font-black text-slate-500 uppercase block mb-1">Feito</label><input value={newMoveDone} onChange={e => setNewMoveDone(e.target.value)} className="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm" /></div>
+                            <div><label className="text-[0.625rem] font-black text-slate-500 uppercase block mb-1">Pendências</label><input value={newMoveMissing} onChange={e => setNewMoveMissing(e.target.value)} className="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm" /></div>
                          </div>
                          <button onClick={addProgressMove} disabled={newMovePct === ''} className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-black uppercase rounded-2xl shadow-xl hover:-translate-y-1 transition-all flex items-center justify-center gap-2"><Plus size={18}/> Registrar</button>
                       </div>
@@ -1522,7 +1522,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                     })}
                                     className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500 hover:accent-emerald-400"
                                   />
-                                  <p className="text-[10px] text-slate-500 italic">Arraste para definir a proporção inicial entre o gráfico e a área de informações.</p>
+                                  <p className="text-[0.625rem] text-slate-500 italic">Arraste para definir a proporção inicial entre o gráfico e a área de informações.</p>
                               </div>
                           </div>
 
@@ -1560,13 +1560,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                <div className="flex gap-2 p-1 bg-slate-950 rounded-lg border border-slate-800">
                                    <button 
                                       onClick={() => setReport({ ...report, layout: { ...report.layout!, order: 'chart-first' } })}
-                                      className={`flex-1 py-2 rounded text-[10px] font-black uppercase transition-all ${report.layout?.order === 'chart-first' ? 'bg-slate-800 text-white shadow' : 'text-slate-500 hover:text-slate-300'}`}
+                                      className={`flex-1 py-2 rounded text-[0.625rem] font-black uppercase transition-all ${report.layout?.order === 'chart-first' ? 'bg-slate-800 text-white shadow' : 'text-slate-500 hover:text-slate-300'}`}
                                    >
                                       Gráfico 1º
                                    </button>
                                    <button 
                                       onClick={() => setReport({ ...report, layout: { ...report.layout!, order: 'table-first' } })}
-                                      className={`flex-1 py-2 rounded text-[10px] font-black uppercase transition-all ${report.layout?.order === 'table-first' ? 'bg-slate-800 text-white shadow' : 'text-slate-500 hover:text-slate-300'}`}
+                                      className={`flex-1 py-2 rounded text-[0.625rem] font-black uppercase transition-all ${report.layout?.order === 'table-first' ? 'bg-slate-800 text-white shadow' : 'text-slate-500 hover:text-slate-300'}`}
                                    >
                                       Tabela 1º
                                    </button>
@@ -1647,12 +1647,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                          )}
 
                         <div className="w-14 h-14 bg-slate-950 rounded-2xl flex items-center justify-center border border-slate-800 group-hover:scale-105 transition-all relative">
-                          <span className="text-[10px] font-black text-slate-600">{post.topicId.substring(0,3).toUpperCase()}</span>
+                          <span className="text-[0.625rem] font-black text-slate-600">{post.topicId.substring(0,3).toUpperCase()}</span>
                           <div className={`absolute -top-1 -right-1 w-4 h-4 rounded-full border-2 border-slate-900 ${post.semaforoGeral === 'yellow' ? 'bg-amber-500' : post.semaforoGeral === 'red' ? 'bg-red-500' : 'bg-emerald-500'}`}></div>
                         </div>
                         <div>
                           <h4 className="font-black text-slate-100 text-lg leading-none mb-1">{post.indicatorName || post.chartConfig.title}</h4>
-                          <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">{post.responsavel} • {new Date(post.dataAtualizacao).toLocaleDateString()}</p>
+                          <p className="text-[0.625rem] text-slate-500 font-bold uppercase tracking-widest">{post.responsavel} • {new Date(post.dataAtualizacao).toLocaleDateString()}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-4">

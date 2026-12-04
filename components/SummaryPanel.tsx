@@ -144,7 +144,7 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({ posts }) => {
 
         <div className="flex flex-wrap gap-4 pt-4 border-t border-slate-800/50">
             <div className="flex-1 min-w-[200px]">
-                <label className="text-[10px] font-black text-slate-500 uppercase mb-2 block">Filtrar por Secretaria</label>
+                <label className="text-[0.625rem] font-black text-slate-500 uppercase mb-2 block">Filtrar por Secretaria</label>
                 <div className="relative">
                     <select 
                         value={filterTopic} 
@@ -159,7 +159,7 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({ posts }) => {
             </div>
 
             <div className="flex-1 min-w-[150px]">
-                <label className="text-[10px] font-black text-slate-500 uppercase mb-2 block">Periodicidade</label>
+                <label className="text-[0.625rem] font-black text-slate-500 uppercase mb-2 block">Periodicidade</label>
                 <div className="relative">
                     <select 
                         value={filterRecorrencia} 
@@ -174,7 +174,7 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({ posts }) => {
             </div>
 
              <div className="flex-1 min-w-[150px]">
-                <label className="text-[10px] font-black text-slate-500 uppercase mb-2 block">Ordenação</label>
+                <label className="text-[0.625rem] font-black text-slate-500 uppercase mb-2 block">Ordenação</label>
                 <div className="relative">
                     <select 
                         value={sortBy} 
@@ -228,11 +228,11 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({ posts }) => {
                                 className="bg-slate-900/40 hover:bg-slate-800 border border-slate-800/50 hover:border-slate-700 p-4 rounded-xl flex items-center justify-between transition-all cursor-pointer duration-300 hover:translate-x-1"
                             >
                                 <div className="flex items-center gap-4 flex-1">
-                                    <span className="text-[10px] font-black text-slate-600 w-8 shrink-0">{post.progress}%</span>
+                                    <span className="text-[0.625rem] font-black text-slate-600 w-8 shrink-0">{post.progress}%</span>
                                     <div className="flex flex-col md:flex-row md:items-center gap-1 md:gap-3">
                                         <span className="text-sm font-medium text-slate-200">{post.indicatorName || post.chartConfig.title}</span>
                                         {/* Status Textual ao lado do nome */}
-                                        <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded border ${
+                                        <span className={`text-[0.625rem] font-black uppercase px-2 py-0.5 rounded border ${
                                             post.semaforoGeral === 'red' ? 'bg-red-500/10 border-red-500/20 text-red-400' : 
                                             post.semaforoGeral === 'yellow' ? 'bg-amber-500/10 border-amber-500/20 text-amber-400' : 
                                             'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
@@ -258,20 +258,20 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({ posts }) => {
                                         <div className="flex justify-between items-start mb-5 border-b border-slate-800 pb-4">
                                             <div>
                                                 <h4 className="text-lg font-black text-white leading-tight mb-1">{post.indicatorName || post.chartConfig.title}</h4>
-                                                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{post.recorrencia} • {post.responsavel}</span>
+                                                <span className="text-[0.625rem] font-bold text-slate-500 uppercase tracking-widest">{post.recorrencia} • {post.responsavel}</span>
                                             </div>
-                                            <div className={`px-3 py-1 rounded-full text-[10px] font-black uppercase border ${post.semaforoGeral === 'red' ? 'bg-red-500/10 border-red-500/30 text-red-400' : post.semaforoGeral === 'yellow' ? 'bg-amber-500/10 border-amber-500/30 text-amber-400' : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'}`}>
+                                            <div className={`px-3 py-1 rounded-full text-[0.625rem] font-black uppercase border ${post.semaforoGeral === 'red' ? 'bg-red-500/10 border-red-500/30 text-red-400' : post.semaforoGeral === 'yellow' ? 'bg-amber-500/10 border-amber-500/30 text-amber-400' : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'}`}>
                                                 {post.semaforoGeral === 'red' ? 'Crítico' : post.semaforoGeral === 'yellow' ? 'Atenção' : 'Normal'}
                                             </div>
                                         </div>
 
                                         <div className="grid grid-cols-2 gap-6 mb-5">
                                             <div className="space-y-1">
-                                                <span className="text-[10px] font-black text-slate-500 uppercase flex items-center gap-1"><Target size={12}/> Objetivo</span>
+                                                <span className="text-[0.625rem] font-black text-slate-500 uppercase flex items-center gap-1"><Target size={12}/> Objetivo</span>
                                                 <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">{post.report.objetivo || 'Não definido.'}</p>
                                             </div>
                                             <div className="space-y-1">
-                                                <span className="text-[10px] font-black text-slate-500 uppercase flex items-center gap-1"><Activity size={12}/> Status Atual</span>
+                                                <span className="text-[0.625rem] font-black text-slate-500 uppercase flex items-center gap-1"><Activity size={12}/> Status Atual</span>
                                                 <p className={`text-xs font-bold leading-relaxed ${
                                                     post.semaforoGeral === 'red' ? 'text-red-400' : 
                                                     post.semaforoGeral === 'yellow' ? 'text-amber-400' : 
@@ -284,21 +284,21 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({ posts }) => {
 
                                         {/* Resumo Executivo (Com Decisões) */}
                                         <div className="mb-5 p-4 bg-slate-900/50 rounded-xl border border-slate-800 space-y-3">
-                                            <span className="text-[10px] font-black text-slate-400 uppercase flex items-center gap-2 border-b border-slate-800 pb-2 mb-2">
+                                            <span className="text-[0.625rem] font-black text-slate-400 uppercase flex items-center gap-2 border-b border-slate-800 pb-2 mb-2">
                                                 <FileText size={12} className="text-blue-400"/> Resumo Executivo do Período
                                             </span>
                                             <div className="grid grid-cols-3 gap-4">
                                                 <div>
-                                                    <span className="text-[9px] font-bold text-emerald-500 uppercase flex items-center gap-1 mb-1"><CheckCircle2 size={10}/> Avanços</span>
-                                                    <p className="text-[10px] text-slate-300 leading-snug line-clamp-3 italic">{post.report.resumoAvanços || 'Não informado.'}</p>
+                                                    <span className="text-[0.5625rem] font-bold text-emerald-500 uppercase flex items-center gap-1 mb-1"><CheckCircle2 size={10}/> Avanços</span>
+                                                    <p className="text-[0.625rem] text-slate-300 leading-snug line-clamp-3 italic">{post.report.resumoAvanços || 'Não informado.'}</p>
                                                 </div>
                                                 <div>
-                                                    <span className="text-[9px] font-bold text-amber-500 uppercase flex items-center gap-1 mb-1"><Clock size={10}/> Atrasos</span>
-                                                    <p className="text-[10px] text-slate-300 leading-snug line-clamp-3 italic">{post.report.resumoAtrasos || 'Não informado.'}</p>
+                                                    <span className="text-[0.5625rem] font-bold text-amber-500 uppercase flex items-center gap-1 mb-1"><Clock size={10}/> Atrasos</span>
+                                                    <p className="text-[0.625rem] text-slate-300 leading-snug line-clamp-3 italic">{post.report.resumoAtrasos || 'Não informado.'}</p>
                                                 </div>
                                                 <div>
-                                                    <span className="text-[9px] font-bold text-blue-500 uppercase flex items-center gap-1 mb-1"><ListChecks size={10}/> Decisões</span>
-                                                    <p className="text-[10px] text-slate-300 leading-snug line-clamp-3 italic">{post.report.resumoDecisoes || 'Nenhuma.'}</p>
+                                                    <span className="text-[0.5625rem] font-bold text-blue-500 uppercase flex items-center gap-1 mb-1"><ListChecks size={10}/> Decisões</span>
+                                                    <p className="text-[0.625rem] text-slate-300 leading-snug line-clamp-3 italic">{post.report.resumoDecisoes || 'Nenhuma.'}</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -306,15 +306,15 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({ posts }) => {
                                         {/* Problemas Críticos (Se houver) */}
                                         {post.report.problemasCriticos && post.report.problemasCriticos.length > 0 && (
                                             <div className="mb-5 p-4 bg-red-950/20 rounded-xl border border-red-900/30">
-                                                <span className="text-[10px] font-black text-red-400 uppercase flex items-center gap-2 mb-2">
+                                                <span className="text-[0.625rem] font-black text-red-400 uppercase flex items-center gap-2 mb-2">
                                                     <AlertTriangle size={12}/> Problema Crítico Principal
                                                 </span>
                                                 <div className="flex justify-between items-start gap-4">
                                                     <div>
-                                                        <p className="text-[11px] font-bold text-white mb-1">{post.report.problemasCriticos[0].problema}</p>
-                                                        <p className="text-[10px] text-slate-400">Ação: {post.report.problemasCriticos[0].acao}</p>
+                                                        <p className="text-[0.6875rem] font-bold text-white mb-1">{post.report.problemasCriticos[0].problema}</p>
+                                                        <p className="text-[0.625rem] text-slate-400">Ação: {post.report.problemasCriticos[0].acao}</p>
                                                     </div>
-                                                    <span className="text-[9px] font-black bg-red-500/20 text-red-300 px-2 py-0.5 rounded border border-red-500/20 uppercase whitespace-nowrap">
+                                                    <span className="text-[0.5625rem] font-black bg-red-500/20 text-red-300 px-2 py-0.5 rounded border border-red-500/20 uppercase whitespace-nowrap">
                                                         {post.report.problemasCriticos[0].impacto} Impacto
                                                     </span>
                                                 </div>
@@ -322,7 +322,7 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({ posts }) => {
                                         )}
 
                                         <div className="space-y-2">
-                                            <div className="flex justify-between text-[10px] font-black text-slate-400 uppercase">
+                                            <div className="flex justify-between text-[0.625rem] font-black text-slate-400 uppercase">
                                                 <span>Progresso da Meta</span>
                                                 <span>{post.progress}%</span>
                                             </div>
@@ -334,7 +334,7 @@ export const SummaryPanel: React.FC<SummaryPanelProps> = ({ posts }) => {
                                             </div>
                                         </div>
 
-                                        <div className="mt-5 pt-3 border-t border-slate-800 flex justify-between items-center text-[10px] text-slate-500 font-bold uppercase">
+                                        <div className="mt-5 pt-3 border-t border-slate-800 flex justify-between items-center text-[0.625rem] text-slate-500 font-bold uppercase">
                                             <span className="flex items-center gap-1"><Calendar size={12}/> Atualizado em: {new Date(post.dataAtualizacao).toLocaleDateString()}</span>
                                             <span className="text-emerald-500 flex items-center gap-1">Clique para Detalhes &rarr;</span>
                                         </div>

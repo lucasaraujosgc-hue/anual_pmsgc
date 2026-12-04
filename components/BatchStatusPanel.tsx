@@ -114,14 +114,14 @@ export const BatchStatusPanel: React.FC<BatchStatusPanelProps> = ({ posts, curre
         <span className="text-xs font-black uppercase text-slate-300 shrink-0">{selected.length} selecionado(s)</span>
         <div className={`flex flex-wrap items-center gap-4 ${selected.length === 0 ? 'opacity-40 pointer-events-none' : ''}`}>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-black uppercase text-slate-500">Status inicial:</span>
+            <span className="text-[0.625rem] font-black uppercase text-slate-500">Status inicial:</span>
             <ColorPicker allowClear value={undefined} onChange={s => applyToSelected(() => ({ semaforoInicial: s }))} />
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-black uppercase text-slate-500">Status atual:</span>
+            <span className="text-[0.625rem] font-black uppercase text-slate-500">Status atual:</span>
             <ColorPicker value={undefined} onChange={s => s && applyToSelected(() => ({ semaforoGeral: s }))} />
           </div>
-          <button type="button" onClick={() => applyToSelected(p => ({ semaforoInicial: getAtual(p) }))} className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-700 text-[10px] font-black uppercase text-slate-300 hover:text-white hover:border-emerald-500 transition-all">
+          <button type="button" onClick={() => applyToSelected(p => ({ semaforoInicial: getAtual(p) }))} className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-700 text-[0.625rem] font-black uppercase text-slate-300 hover:text-white hover:border-emerald-500 transition-all">
             <Copy size={12} /> Copiar atual → inicial
           </button>
         </div>
@@ -160,7 +160,7 @@ export const BatchStatusPanel: React.FC<BatchStatusPanelProps> = ({ posts, curre
                     <input type="checkbox" checked={selected.includes(p.id)} onChange={e => setSelected(prev => e.target.checked ? [...prev, p.id] : prev.filter(id => id !== p.id))} className="w-4 h-4 accent-emerald-500 cursor-pointer" />
                   </td>
                   <td className="p-4 font-bold text-slate-100">{p.indicatorName || p.chartConfig.title}</td>
-                  <td className="p-4 text-slate-500 font-bold uppercase text-[10px] hidden md:table-cell">{TOPICS.find(t => t.id === p.topicId)?.label || p.topicId}</td>
+                  <td className="p-4 text-slate-500 font-bold uppercase text-[0.625rem] hidden md:table-cell">{TOPICS.find(t => t.id === p.topicId)?.label || p.topicId}</td>
                   <td className="p-4 text-center"><ColorPicker allowClear value={inicial ?? null} changed={changedIni} onChange={s => setDraft(p.id, { semaforoInicial: s })} /></td>
                   <td className="p-4 text-center"><ColorPicker value={atual} changed={changedAtual} onChange={s => s && setDraft(p.id, { semaforoGeral: s })} /></td>
                 </tr>
@@ -172,7 +172,7 @@ export const BatchStatusPanel: React.FC<BatchStatusPanelProps> = ({ posts, curre
           </tbody>
         </table>
       </div>
-      <p className="px-4 text-[10px] text-slate-500 font-bold uppercase tracking-widest">Alterações ficam destacadas em azul até você clicar em Salvar.</p>
+      <p className="px-4 text-[0.625rem] text-slate-500 font-bold uppercase tracking-widest">Alterações ficam destacadas em azul até você clicar em Salvar.</p>
     </div>
   );
 };

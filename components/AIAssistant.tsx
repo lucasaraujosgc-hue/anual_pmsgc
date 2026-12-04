@@ -145,7 +145,7 @@ export const AIAssistant = ({ posts = [] }: { posts?: any[] }) => {
                                 </div>
                                 <div>
                                     <h3 className="text-white font-bold text-sm">Assistente IA</h3>
-                                    <p className="text-[10px] text-purple-400 font-bold uppercase tracking-widest">Análise de Indicadores</p>
+                                    <p className="text-[0.625rem] text-purple-400 font-bold uppercase tracking-widest">Análise de Indicadores</p>
                                 </div>
                             </div>
                             <button onClick={() => setIsOpen(false)} className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-700">

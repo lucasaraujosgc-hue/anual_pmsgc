@@ -26,21 +26,21 @@ export const StatusSummary: React.FC<StatusSummaryProps> = ({ posts, activeStatu
   const pioraram = posts.filter(p => p.semaforoInicial && rank(p.semaforoGeral || 'green') > rank(p.semaforoInicial)).length;
 
   return (
-    <div className="mb-8 space-y-3">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
-          <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Total de Indicadores</span>
+    <div className="mb-4 space-y-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div className="bg-slate-900/60 border border-slate-800 rounded-xl px-3 py-2 flex flex-col justify-between">
+          <span className="text-[0.625rem] font-black text-slate-500 uppercase tracking-widest">Total de Indicadores</span>
           <div className="flex items-end gap-4 mt-1">
             <div className="flex flex-col">
-              <span className="text-[9px] font-black text-slate-500 uppercase">Atual</span>
-              <span className="text-3xl font-black text-white leading-none">{total}</span>
+              <span className="text-[0.5625rem] font-black text-slate-500 uppercase">Atual</span>
+              <span className="text-2xl font-black text-white leading-none">{total}</span>
             </div>
             <div className="flex flex-col">
-              <span className="text-[9px] font-black text-slate-500 uppercase">Inicial</span>
-              <span className="text-3xl font-black text-slate-400 leading-none">{comInicial}</span>
+              <span className="text-[0.5625rem] font-black text-slate-500 uppercase">Inicial</span>
+              <span className="text-2xl font-black text-slate-400 leading-none">{comInicial}</span>
             </div>
           </div>
-          <span className="text-[10px] font-bold text-slate-500 mt-1">
+          <span className="text-[0.625rem] font-bold text-slate-500 mt-1">
             {comInicial < total ? `${total - comInicial} sem status inicial` : 'Todos com status inicial'}
           </span>
         </div>
@@ -55,18 +55,18 @@ export const StatusSummary: React.FC<StatusSummaryProps> = ({ posts, activeStatu
               key={s}
               type="button"
               onClick={() => onToggleStatus?.(s)}
-              className={`text-left ${c.bg} border ${c.border} rounded-2xl p-4 transition-all hover:scale-[1.02] ${isActive ? `ring-2 ${c.ring}` : ''} ${onToggleStatus ? 'cursor-pointer' : 'cursor-default'}`}
+              className={`text-left ${c.bg} border ${c.border} rounded-xl px-3 py-2 transition-all hover:scale-[1.01] ${isActive ? `ring-2 ${c.ring}` : ''} ${onToggleStatus ? 'cursor-pointer' : 'cursor-default'}`}
               title={onToggleStatus ? 'Clique para filtrar' : undefined}
             >
               <div className="flex items-center gap-2">
                 <div className={`w-3 h-3 rounded-full ${c.dot}`} />
-                <span className={`text-[10px] font-black uppercase tracking-widest ${c.text}`}>{c.label}</span>
+                <span className={`text-[0.625rem] font-black uppercase tracking-widest ${c.text}`}>{c.label}</span>
               </div>
               <div className="flex items-end justify-between mt-1">
-                <span className="text-3xl font-black text-white">{atual}</span>
-                <span className="text-[10px] font-bold text-slate-500">{pct}%</span>
+                <span className="text-2xl font-black text-white">{atual}</span>
+                <span className="text-[0.625rem] font-bold text-slate-500">{pct}%</span>
               </div>
-              <span className="text-[10px] font-bold text-slate-500 flex items-center gap-1 mt-1">
+              <span className="text-[0.625rem] font-bold text-slate-500 flex items-center gap-1 mt-1">
                 Inicial: {inicial} <ArrowRight size={10} /> Atual: {atual}
                 {comInicial > 0 && atual !== inicial && (
                   <span className={`ml-1 ${s === 'green' ? (atual > inicial ? 'text-emerald-400' : 'text-red-400') : (atual > inicial ? 'text-red-400' : 'text-emerald-400')}`}>
@@ -79,7 +79,7 @@ export const StatusSummary: React.FC<StatusSummaryProps> = ({ posts, activeStatu
         })}
       </div>
       {comInicial > 0 && (
-        <div className="flex flex-wrap gap-4 text-[10px] font-bold uppercase tracking-widest text-slate-500 px-1">
+        <div className="flex flex-wrap gap-4 text-[0.625rem] font-bold uppercase tracking-widest text-slate-500 px-1">
           <span>Comparação com status inicial ({comInicial} de {total} com parâmetro):</span>
           <span className="text-emerald-400">▲ {melhoraram} melhoraram</span>
           <span className="text-red-400">▼ {pioraram} pioraram</span>

@@ -29,20 +29,20 @@ export const SemaforoWithTooltip = ({ status, rules, sizeClass = "w-4 h-4" }: { 
 export const TrendBadge = ({ type }: { type: 'up' | 'down' | 'stable' }) => {
     if (type === 'up') {
         return (
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-bold text-[10px] uppercase tracking-wide">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-bold text-[0.625rem] uppercase tracking-wide">
                 <TrendingUp size={14} /> Crescimento
             </div>
         );
     }
     if (type === 'down') {
         return (
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 font-bold text-[10px] uppercase tracking-wide">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 font-bold text-[0.625rem] uppercase tracking-wide">
                 <TrendingDown size={14} /> Queda
             </div>
         );
     }
     return (
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-400 font-bold text-[10px] uppercase tracking-wide">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-400 font-bold text-[0.625rem] uppercase tracking-wide">
             <Minus size={14} /> Estável
         </div>
     );
@@ -114,8 +114,8 @@ export const ReportModal = ({ post, onClose }: { post: Post, onClose: () => void
             </div>
             <div>
               <div className="flex items-center gap-3 mb-1">
-                <span className="bg-emerald-500/10 text-emerald-400 text-[10px] font-black px-2.5 py-1 rounded-full border border-emerald-500/20 uppercase tracking-widest">Indicador Estratégico</span>
-                <span className="text-slate-500 text-[10px] font-bold uppercase">{post.recorrencia}</span>
+                <span className="bg-emerald-500/10 text-emerald-400 text-[0.625rem] font-black px-2.5 py-1 rounded-full border border-emerald-500/20 uppercase tracking-widest">Indicador Estratégico</span>
+                <span className="text-slate-500 text-[0.625rem] font-bold uppercase">{post.recorrencia}</span>
               </div>
               <h2 className="text-3xl font-black text-white tracking-tight">{post.indicatorName || post.chartConfig.title}</h2>
             </div>
@@ -177,7 +177,7 @@ export const ReportModal = ({ post, onClose }: { post: Post, onClose: () => void
                                     <TrendBadge type={ind.tendencia} />
                                 </div>
                             </td>
-                            <td className="p-5 text-slate-500 text-[10px]">{ind.fonte}</td>
+                            <td className="p-5 text-slate-500 text-[0.625rem]">{ind.fonte}</td>
                         </tr>
                         )) : (
                         <tr><td colSpan={r.showExtraColumn ? 7 : 6} className="p-10 text-center text-slate-500 font-bold uppercase tracking-widest">Nenhuma informação adicional</td></tr>
@@ -195,20 +195,20 @@ export const ReportModal = ({ post, onClose }: { post: Post, onClose: () => void
                
                <div className="space-y-4">
                   <div>
-                    <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-1">Objetivo</span>
+                    <span className="text-[0.625rem] font-black text-slate-500 uppercase tracking-widest block mb-1">Objetivo</span>
                     <p className="text-sm text-slate-200 leading-relaxed font-medium">{r.objetivo || 'Não definido.'}</p>
                   </div>
                   <div>
-                    <span className="text-[10px] font-black text-amber-500 uppercase tracking-widest block mb-1">Por que é crítico para o Prefeito?</span>
+                    <span className="text-[0.625rem] font-black text-amber-500 uppercase tracking-widest block mb-1">Por que é crítico para o Prefeito?</span>
                     <p className="text-sm text-amber-100/80 leading-relaxed italic">{r.importanciaPrefeito || 'Não definido.'}</p>
                   </div>
                   <div className="flex gap-6 pt-2">
                      <div className="flex-1">
-                        <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-1">Fórmula</span>
+                        <span className="text-[0.625rem] font-black text-slate-500 uppercase tracking-widest block mb-1">Fórmula</span>
                         <p className="text-xs text-slate-400 font-mono bg-slate-950 p-2 rounded-lg border border-slate-800">{r.formula || 'N/A'}</p>
                      </div>
                      <div className="flex-1">
-                        <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-1">Fonte</span>
+                        <span className="text-[0.625rem] font-black text-slate-500 uppercase tracking-widest block mb-1">Fonte</span>
                         <p className="text-xs text-slate-400 font-bold">{post.fonteOficial || 'N/A'}</p>
                      </div>
                   </div>
@@ -232,7 +232,7 @@ export const ReportModal = ({ post, onClose }: { post: Post, onClose: () => void
                         <span>{semaforoRules.red}</span>
                      </div>
                   </div>
-                  <div className="pt-3 mt-1 border-t border-slate-800 flex flex-wrap gap-6 text-[10px] font-black uppercase tracking-widest text-slate-500">
+                  <div className="pt-3 mt-1 border-t border-slate-800 flex flex-wrap gap-6 text-[0.625rem] font-black uppercase tracking-widest text-slate-500">
                      <span className="flex items-center gap-2">Status inicial:
                         {post.semaforoInicial
                           ? <span className={`w-3 h-3 rounded-full ${post.semaforoInicial === 'green' ? 'bg-emerald-500' : post.semaforoInicial === 'yellow' ? 'bg-amber-500' : 'bg-red-500'}`}></span>
@@ -250,15 +250,15 @@ export const ReportModal = ({ post, onClose }: { post: Post, onClose: () => void
             <h3 className="text-xl font-black flex items-center gap-3 text-white border-b border-slate-800 pb-4"><FileText className="text-emerald-500" size={24}/> Resumo Executivo do Período</h3>
             <div className="grid md:grid-cols-3 gap-8">
                <div className="bg-emerald-500/5 border-l-4 border-emerald-500 p-6 rounded-r-3xl">
-                 <h5 className="text-[11px] font-black text-emerald-400 uppercase mb-3 flex items-center gap-2"><CheckCircle2 size={14}/> Principais Avanços</h5>
+                 <h5 className="text-[0.6875rem] font-black text-emerald-400 uppercase mb-3 flex items-center gap-2"><CheckCircle2 size={14}/> Principais Avanços</h5>
                  <p className="text-sm text-slate-300 leading-relaxed italic">"{r.resumoAvanços || 'Sem avanços relatados no período.'}"</p>
                </div>
                <div className="bg-amber-500/5 border-l-4 border-amber-500 p-6 rounded-r-3xl">
-                 <h5 className="text-[11px] font-black text-amber-400 uppercase mb-3 flex items-center gap-2"><Clock size={14}/> Principais Atrasos</h5>
+                 <h5 className="text-[0.6875rem] font-black text-amber-400 uppercase mb-3 flex items-center gap-2"><Clock size={14}/> Principais Atrasos</h5>
                  <p className="text-sm text-slate-300 leading-relaxed italic">"{r.resumoAtrasos || 'Sem gargalos relatados no período.'}"</p>
                </div>
                <div className="bg-blue-500/5 border-l-4 border-blue-500 p-6 rounded-r-3xl">
-                 <h5 className="text-[11px] font-black text-blue-400 uppercase mb-3 flex items-center gap-2"><ListChecks size={14}/> Decisões do Prefeito</h5>
+                 <h5 className="text-[0.6875rem] font-black text-blue-400 uppercase mb-3 flex items-center gap-2"><ListChecks size={14}/> Decisões do Prefeito</h5>
                  <p className="text-sm text-slate-300 leading-relaxed italic">"{r.resumoDecisoes || 'Sem demandas de decisão no período.'}"</p>
                </div>
             </div>
@@ -277,8 +277,8 @@ export const ReportModal = ({ post, onClose }: { post: Post, onClose: () => void
                                     <span className="text-xs text-slate-500 font-bold uppercase tracking-wider">{new Date(h.date).toLocaleDateString()}</span>
                                 </div>
                                 <div className="bg-slate-950 p-4 rounded-xl border border-slate-800/50 space-y-2">
-                                    <p className="text-sm text-slate-300"><span className="text-slate-500 font-bold uppercase text-[10px] mr-2">Feito:</span> {h.whatWasDone}</p>
-                                    {h.whatIsMissing && <p className="text-sm text-slate-400"><span className="text-slate-500 font-bold uppercase text-[10px] mr-2">Pendente:</span> {h.whatIsMissing}</p>}
+                                    <p className="text-sm text-slate-300"><span className="text-slate-500 font-bold uppercase text-[0.625rem] mr-2">Feito:</span> {h.whatWasDone}</p>
+                                    {h.whatIsMissing && <p className="text-sm text-slate-400"><span className="text-slate-500 font-bold uppercase text-[0.625rem] mr-2">Pendente:</span> {h.whatIsMissing}</p>}
                                 </div>
                             </div>
                         ))}
@@ -335,22 +335,22 @@ export const ReportModal = ({ post, onClose }: { post: Post, onClose: () => void
                      <div key={i} className="bg-red-500/5 border border-red-500/20 p-5 rounded-3xl space-y-4">
                         <div className="flex justify-between items-start">
                           <h6 className="font-bold text-red-400 text-sm">{p.problema}</h6>
-                          <span className={`text-[10px] font-black px-2 py-0.5 rounded uppercase ${p.impacto === 'Alto' ? 'bg-red-500/20 text-red-300' : 'bg-amber-500/20 text-amber-300'}`}>{p.impacto} impacto</span>
+                          <span className={`text-[0.625rem] font-black px-2 py-0.5 rounded uppercase ${p.impacto === 'Alto' ? 'bg-red-500/20 text-red-300' : 'bg-amber-500/20 text-amber-300'}`}>{p.impacto} impacto</span>
                         </div>
                         
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                               <span className="text-slate-500 font-black uppercase text-[9px] block mb-1">Causa Provável</span>
+                               <span className="text-slate-500 font-black uppercase text-[0.5625rem] block mb-1">Causa Provável</span>
                                <p className="text-xs text-slate-300">{p.causa || '-'}</p>
                             </div>
                             <div>
-                               <span className="text-slate-500 font-black uppercase text-[9px] block mb-1">Prazo</span>
+                               <span className="text-slate-500 font-black uppercase text-[0.5625rem] block mb-1">Prazo</span>
                                <p className="text-xs text-slate-300">{p.prazo || '-'}</p>
                             </div>
                         </div>
 
                         <div className="p-3 bg-red-500/10 rounded-xl border border-red-500/10 text-xs">
-                          <span className="text-emerald-400 font-black uppercase text-[9px] block mb-1">Ação Corretiva</span>
+                          <span className="text-emerald-400 font-black uppercase text-[0.5625rem] block mb-1">Ação Corretiva</span>
                           {p.acao}
                         </div>
                      </div>
@@ -363,7 +363,7 @@ export const ReportModal = ({ post, onClose }: { post: Post, onClose: () => void
                 <div className="bg-slate-900/40 p-8 rounded-[2rem] border border-slate-800 space-y-6">
                    <div className="flex flex-wrap gap-2">
                       {['Fiscal', 'Jurídico', 'Operacional', 'Político', 'Reputacional'].map(t => (
-                        <div key={t} className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase border transition-all ${r.riscos?.tipos?.includes(t) ? 'bg-red-500 text-white border-red-400 shadow-[0_0_10px_rgba(239,68,68,0.3)]' : 'bg-slate-800 text-slate-600 border-slate-700 opacity-40'}`}>{t}</div>
+                        <div key={t} className={`px-3 py-1.5 rounded-xl text-[0.625rem] font-black uppercase border transition-all ${r.riscos?.tipos?.includes(t) ? 'bg-red-500 text-white border-red-400 shadow-[0_0_10px_rgba(239,68,68,0.3)]' : 'bg-slate-800 text-slate-600 border-slate-700 opacity-40'}`}>{t}</div>
                       ))}
                    </div>
                    <div className="p-6 bg-slate-950 rounded-2xl border border-slate-800/80 italic text-slate-300 text-sm leading-relaxed">
@@ -375,7 +375,7 @@ export const ReportModal = ({ post, onClose }: { post: Post, onClose: () => void
 
         </div>
         
-        <div className="p-8 border-t border-slate-800 bg-slate-950 flex justify-between items-center text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">
+        <div className="p-8 border-t border-slate-800 bg-slate-950 flex justify-between items-center text-[0.625rem] font-black text-slate-500 uppercase tracking-[0.2em]">
            <span>Fonte Oficial: {post.fonteOficial}</span>
            <div className="flex gap-4">
                 {post.lastEditor && <span className="text-emerald-400">{post.lastEditor}</span>}

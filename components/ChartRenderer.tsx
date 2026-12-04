@@ -36,7 +36,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
       <div style={tooltipContentStyle} className="p-3 shadow-xl min-w-[180px]">
-        <p className="text-slate-400 text-[10px] font-black uppercase tracking-wider mb-2 border-b border-slate-700 pb-1">
+        <p className="text-slate-400 text-[0.625rem] font-black uppercase tracking-wider mb-2 border-b border-slate-700 pb-1">
           {label}
         </p>
         {payload.map((entry: any, index: number) => (
@@ -287,7 +287,7 @@ export const ChartRenderer: React.FC<ChartRendererProps> = ({ config }) => {
                 <text x="50%" y="45%" textAnchor="middle" dominantBaseline="middle" className="fill-white text-xl font-black">
                   {formatValue(total)}
                 </text>
-                <text x="50%" y="55%" textAnchor="middle" dominantBaseline="middle" className="fill-slate-400 text-[10px] font-bold uppercase tracking-widest">
+                <text x="50%" y="55%" textAnchor="middle" dominantBaseline="middle" className="fill-slate-400 text-[0.625rem] font-bold uppercase tracking-widest">
                   TOTAL
                 </text>
                 <Tooltip content={<CustomTooltip />} />
@@ -389,7 +389,7 @@ export const ChartRenderer: React.FC<ChartRendererProps> = ({ config }) => {
             <text x="50%" y="45%" textAnchor="middle" dominantBaseline="middle" className="fill-white text-xl font-black">
               {formatValue(pieTotal)}
             </text>
-            <text x="50%" y="55%" textAnchor="middle" dominantBaseline="middle" className="fill-slate-400 text-[10px] font-bold uppercase tracking-widest">
+            <text x="50%" y="55%" textAnchor="middle" dominantBaseline="middle" className="fill-slate-400 text-[0.625rem] font-bold uppercase tracking-widest">
               TOTAL
             </text>
             <Tooltip content={<CustomTooltip />} />
@@ -422,7 +422,7 @@ export const ChartRenderer: React.FC<ChartRendererProps> = ({ config }) => {
     <div className="w-full h-full min-h-[300px] flex flex-col relative">
       {title && (
           <div className="w-full text-center pb-2 z-10">
-              <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest bg-[#0B1120]/50 px-3 py-1 rounded-full border border-slate-800">
+              <span className="text-[0.625rem] font-black text-slate-500 uppercase tracking-widest bg-[#0B1120]/50 px-3 py-1 rounded-full border border-slate-800">
                   {title}
               </span>
           </div>
